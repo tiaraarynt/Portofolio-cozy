@@ -1,0 +1,901 @@
+
+/* =========================================
+   EDUCATION SECTION
+========================================= */
+
+.education-section {
+    position: relative;
+    width: 100%;
+    padding: 100px 6% 70px;
+    background: transparent;
+    overflow: visible;
+    isolation: isolate;
+    color: #3E2723;
+}
+
+/* Gunakan background pegboard global dari Hero */
+.pegboard-texture {
+    display: none;
+}
+
+.education-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.education-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 42px;
+}
+
+.section-heading {
+    min-width: 0;
+}
+
+.education-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 13px;
+    margin: 0;
+    white-space: nowrap;
+    line-height: 1.15;
+}
+
+.heading-sans {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: #3E2723;
+    letter-spacing: -1.5px;
+}
+
+.education-highlight {
+    display: inline-block;
+    position: relative;
+    padding: 2px 12px;
+    margin-left: 8px;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 #3E2723;
+    transform: rotate(-2deg);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    font-style: italic;
+    color: #3E2723;
+    letter-spacing: -1px;
+    text-decoration: none;
+}
+
+.header-note {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #3E2723;
+    transform: rotate(3deg);
+}
+
+/* =========================================
+   TWO COLUMN LAYOUT
+========================================= */
+
+.education-layout {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: stretch;
+    gap: 32px;
+}
+
+/* =========================================
+   LEFT EDUCATION CARD
+========================================= */
+
+.education-card {
+    position: relative;
+    align-self: center;
+    min-width: 0;
+    padding: 30px 26px;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #3E2723;
+    transform: rotate(-1.5deg);
+    overflow: visible;
+}
+
+.tape {
+    position: absolute;
+    width: 85px;
+    height: 23px;
+    background: rgba(247, 197, 208, 0.85);
+    border: 1px solid rgba(62, 39, 35, 0.15);
+    z-index: 2;
+}
+
+.tape-top {
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+}
+
+.card-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.card-label,
+.info-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #80604D;
+}
+
+.card-star {
+    font-size: 1.35rem;
+    color: #E8B949;
+}
+
+.education-period {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 22px;
+    background: #FEF08A;
+    border: 1.5px solid #3E2723;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #3E2723;
+}
+
+/* Institution */
+
+.institution-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.institution-logo {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    flex: 0 0 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1.5px solid #E6DCC7;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.institution-logo img {
+    display: block;
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
+    max-height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.institution-details {
+    min-width: 0;
+}
+
+.institution-details h3 {
+    margin: 0 0 5px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    font-weight: 900;
+    color: #3E2723;
+}
+
+.institution-details p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #80604D;
+}
+
+.card-divider {
+    width: 100%;
+    height: 1.5px;
+    margin: 25px 0;
+    background: #E6DCC7;
+}
+
+/* Degree */
+
+.degree-info h4 {
+    margin: 10px 0 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    font-weight: 700;
+    color: #3E2723;
+}
+
+.degree-info h4 span {
+    text-decoration: underline;
+    text-decoration-color: #E8B949;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 5px;
+}
+
+/* GPA */
+
+.gpa-sticker {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 15px 17px;
+    background: #C5E5C5;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+}
+
+.gpa-label {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #3E2723;
+}
+
+.gpa-value {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #3E2723;
+}
+
+.gpa-label span {
+    font-size: 1.1rem;
+}
+
+.gpa-label p {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #3E2723;
+}
+
+.gpa-sticker strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    white-space: nowrap;
+    color: #3E2723;
+}
+
+.gpa-sticker small {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.card-decoration {
+    position: absolute;
+    right: 17px;
+    bottom: 88px;
+    font-size: 1.3rem;
+    color: #E8B949;
+    opacity: 0.8;
+}
+
+/* =========================================
+   RIGHT SCOPE PAPER
+========================================= */
+
+.scope-paper {
+    position: relative;
+    min-width: 0;
+    padding: 30px 28px;
+    background: #FFFFFF;
+    border: 2px solid #3E2723;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #3E2723;
+    transform: rotate(0deg);
+    overflow: visible;
+}
+
+.binder-rings {
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: -13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 3;
+}
+
+.binder-rings span {
+    display: block;
+    width: 24px;
+    height: 12px;
+    flex-shrink: 0;
+    background: #B8D8E8;
+    border: 2px solid #3E2723;
+    border-radius: 999px;
+    box-shadow: 1px 2px 0 rgba(62, 39, 35, 0.3);
+}
+
+.scope-content {
+    position: relative;
+    min-width: 0;
+}
+
+.scope-heading {
+    margin-bottom: 22px;
+}
+
+.scope-heading h3 {
+    margin: 6px 0 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #3E2723;
+}
+
+.scope-heading h3 span {
+    color: #E8B949;
+}
+
+/* =========================================
+   SCOPE LIST
+========================================= */
+
+.scope-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.scope-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.scope-number {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    width: auto;
+    height: auto;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #3E2723;
+    margin-left: 10px;
+}
+
+.scope-description {
+    min-width: 0;
+}
+
+.scope-description h4 {
+    margin: 0 0 4px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    font-weight: 900;
+    color: #3E2723;
+}
+
+.scope-description p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #80604D;
+}
+
+/* =========================================
+   TECHNOLOGY AREA
+========================================= */
+
+.technology-area {
+    position: relative;
+    margin-top: 27px;
+    padding-top: 20px;
+    border-top: 1.5px dashed #D8CBB7;
+    overflow: visible;
+}
+
+.technology-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.technology-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: #B8D8E8;
+    border: 1.5px solid #3E2723;
+    border-radius: 8px;
+    box-shadow: 2px 2px 0 #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #3E2723;
+    cursor: default;
+    transition: all 200ms ease;
+}
+
+/* .technology-tag:hover {
+    background-color: #FEF08A;
+    transform: rotate(-3deg);
+} */
+
+.education-section .technology-tag {
+    display: inline-flex;
+    position: relative;
+    transition: transform 200ms ease, background-color 200ms ease !important;
+}
+
+.education-section .technology-tag:hover {
+    background-color: #FEF08A !important;
+    transform: rotate(3deg) !important;
+}
+
+/* Genap: miring kiri */
+.education-section .technology-tag:nth-of-type(even):hover {
+    transform: rotate(-3deg) !important;
+}
+
+/* Ganjil: miring kanan */
+.education-section .technology-tag:nth-of-type(odd):hover {
+    transform: rotate(3deg) !important;
+}
+
+.view-all-tools {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    background: #FBCFE8;
+    border: 1.5px solid #3E2723;
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 900;
+    color: #3E2723;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.view-all-tools:hover {
+    background-color: #FEF08A;
+    transform: rotate(-3deg);
+}
+
+
+/* =========================================
+   COURSEWORK POPUP - COZY STATIONERY
+========================================= */
+
+.coursework-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
+    max-height: 320px;
+    overflow: hidden;
+    background: #FFFDF5;
+    border: 2px solid #3E2723;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 #3E2723;
+}
+
+.coursework-popover.popup-top {
+    bottom: 100%;
+    margin-bottom: 10px;
+    top: auto;
+}
+
+.coursework-popover.popup-bottom {
+    top: 100%;
+    margin-top: 10px;
+    bottom: auto;
+}
+
+/* HEADER */
+
+.coursework-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    background: #FBCFE8;
+    border-bottom: 2px solid #3E2723;
+}
+
+.coursework-modal-header h3 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #3E2723;
+}
+
+.modal-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: #FDF6E3;
+    border: 1.5px solid #3E2723;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #3E2723;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.modal-close:hover {
+    background: #FEF08A;
+    transform: rotate(90deg);
+}
+
+/* SCROLLABLE BODY */
+
+.coursework-popover-body {
+    min-height: 0;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* CATEGORY PAPER CARDS */
+
+.coursework-category {
+    position: relative;
+    padding: 12px 13px;
+    margin: 0;
+    background: #FDF6E3;
+    border: 1.5px solid #3E2723;
+    border-radius: 11px;
+    box-shadow: 2px 3px 0 rgba(62, 39, 35, 0.18);
+    transition: transform 200ms ease;
+}
+
+.coursework-category:nth-child(odd) {
+    transform: rotate(-0.5deg);
+}
+
+.coursework-category:nth-child(even) {
+    transform: rotate(0.5deg);
+}
+
+.coursework-category:hover {
+    transform: rotate(0deg) translateY(-1px);
+}
+
+/* CATEGORY LABELS */
+
+.category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    margin-bottom: 11px;
+    border: 1.5px solid #3E2723;
+    border-radius: 6px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #3E2723;
+}
+
+.badge-web {
+    background: #FEF08A;
+}
+
+.badge-database {
+    background: #BAE6FD;
+}
+
+.badge-design {
+    background: #FBCFE8;
+}
+
+.badge-productivity {
+    background: #BBF7D0;
+}
+
+/* TOOL TAGS */
+
+.coursework-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.coursework-tags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    background: #FFFFFF;
+    border: 1.5px solid #3E2723;
+    border-radius: 7px;
+    box-shadow: 1.5px 1.5px 0 rgba(62, 39, 35, 0.2);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 750;
+    color: #3E2723;
+    transition: all 180ms ease;
+}
+
+.coursework-tags span:hover {
+    background: #FEF08A;
+    transform: rotate(-2deg);
+}
+
+/* SCROLLBAR */
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #C49A52 #FDF6E3;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 7px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #FDF6E3;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #C49A52;
+    border: 1px solid #3E2723;
+    border-radius: 999px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .coursework-popover {
+        max-height: 280px;
+    }
+
+    .coursework-modal-header {
+        padding: 12px 14px;
+    }
+
+    .coursework-popover-body {
+        padding: 12px;
+        gap: 11px;
+    }
+
+    .coursework-category {
+        padding: 10px;
+    }
+}
+
+/* =========================================
+   FOOTER QUOTE
+========================================= */
+
+.education-footer-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 36px;
+}
+
+.education-footer-note {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 9px 17px;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #3E2723;
+}
+
+.education-footer-note p {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    font-style: italic;
+    font-weight: 700;
+    color: #3E2723;
+}
+
+.education-footer-note span {
+    color: #C49A52;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status-message {
+    padding: 60px 20px;
+    text-align: center;
+    font-weight: 800;
+    color: #3E2723;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .education-section {
+        padding: 80px 5% 60px;
+    }
+
+    .education-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .education-card {
+        width: min(100%, 600px);
+        justify-self: center;
+    }
+
+    .scope-paper {
+        width: 100%;
+    }
+
+    .coursework-popover {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .education-section {
+        padding: 65px 5% 50px;
+    }
+
+    .education-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .education-title {
+        gap: 9px;
+    }
+
+    .heading-sans,
+    .education-highlight {
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+    }
+
+    .education-highlight {
+        padding: 2px 9px;
+        margin-left: 4px;
+    }
+
+    .header-note {
+        font-size: 0.76rem;
+        padding: 8px 13px;
+    }
+
+    .education-card {
+        padding: 25px 20px;
+    }
+
+    .scope-paper {
+        padding: 25px 20px;
+    }
+
+    .scope-heading h3 {
+        font-size: 1.45rem;
+    }
+
+    .institution-details h3 {
+        font-size: 1rem;
+    }
+
+    .degree-info h4 {
+        font-size: 1.05rem;
+    }
+
+    .gpa-sticker {
+        padding: 12px;
+    }
+
+    .gpa-sticker strong {
+        font-size: 1.3rem;
+    }
+
+    .scope-description p {
+        font-size: 0.78rem;
+    }
+
+    .coursework-modal-header h3 {
+        font-size: 0.95rem;
+    }
+
+    .education-footer-note {
+        border-radius: 14px;
+        padding: 10px 13px;
+        gap: 7px;
+    }
+
+    .education-footer-note p {
+        text-align: center;
+        font-size: 0.78rem;
+    }
+
+    .coursework-popover {
+        max-height: 280px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .education-section *,
+    .education-section *::before,
+    .education-section *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,79 @@
+:host {
+    display: block;
+}
+
+.hero-name {
+    color: #FDF6E3;
+    -webkit-text-stroke: 1px #3E2723;
+    text-shadow: 2px 2px 0 #3E2723;
+}
+
+.profile-frame img {
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.profile-frame:hover img {
+    transform: scale(1.04);
+}
+
+/* Speech bubble */
+.speech-bubble {
+    position: absolute;
+    top: 5px;
+    right: -10px;
+    z-index: 30;
+
+    padding: 8px 12px;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    background: #FDF6E3;
+    color: #3E2723;
+
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+
+    box-shadow: 2px 2px 0 #3E2723;
+
+    opacity: 0;
+    transform: scale(0.7);
+    transform-origin: bottom left;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profile-container:hover .speech-bubble {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Button hover */
+.hero-button a {
+    transition: background-color 0.2s ease;
+}
+
+.hero-button a:hover {
+    background-color: #F4E5BD;
+}
+
+.typing-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: #3E2723;
+    font-family: sans-serif;
+    font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-frame img {
+        transition: none;
+    }
+
+    .hero-button a {
+        transition: none;
+    }
+}

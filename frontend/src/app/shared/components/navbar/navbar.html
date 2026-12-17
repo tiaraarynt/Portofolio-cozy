@@ -1,0 +1,44 @@
+<nav class="fixed top-4 left-1/2 z-50 w-[calc(100%-32px)] max-w-6xl -translate-x-1/2
+            flex items-center justify-between gap-4
+            rounded-xl border-2 border-[#3E2723]
+            bg-[#FDF6E3] px-5 py-2.5
+            shadow-[3px_3px_0px_#3E2723]">
+
+    <a href="#home" class="flex shrink-0 items-center gap-2.5 no-underline">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg
+                border-2 border-[#3E2723] bg-[#E8B949]
+                text-lg font-black text-[#3E2723]
+                shadow-[2px_2px_0px_#3E2723]">
+            T
+        </span>
+        <span class="hidden text-sm font-extrabold text-[#3E2723] sm:block">
+            Tiara Ariyanto Putri
+        </span>
+    </a>
+
+    <div class="hidden items-center gap-4 lg:flex">
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2">
+        <button type="button" (click)="toggleLanguage()" class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
+            hover:bg-[#F4E5BD]">
+            <span [class.text-[#E87A5D]]="language() === 'EN'">EN</span>
+            <span class="mx-1 text-[#B9A78C]">|</span>
+            <span [class.text-[#E87A5D]]="language() === 'ID'">ID</span>
+        </button>
+
+        <a href="#contact" class="rounded-lg border-2 border-[#3E2723] bg-[#F4C44E]
+            px-3.5 py-2.5 text-xs font-black text-[#3E2723]
+            no-underline shadow-[2px_2px_0px_#3E2723]
+            transition-all hover:translate-x-[2px]
+            hover:translate-y-[2px] hover:shadow-none">
+            Get in Touch →
+        </a>
+    </div>
+</nav>

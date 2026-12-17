@@ -1,0 +1,238 @@
+@if (loading) {
+<section class="education-section">
+    <p class="status-message">Preparing academic notes...</p>
+</section>
+} @else if (error) {
+<section class="education-section">
+    <p class="status-message">{{ error }}</p>
+</section>
+} @else if (education) {
+<section #educationSection class="education-section" id="education">
+
+    <div class="pegboard-texture"></div>
+
+    <div class="education-container">
+
+        <!-- HEADER -->
+        <header class="education-header">
+            <div class="section-heading">
+                <h2 class="education-title">
+                    <span class="heading-sans">Academic</span>
+                    <span class="education-highlight">
+                        Education
+                    </span>
+                </h2>
+            </div>
+
+            <span class="header-note">
+                ✳ Academic Background
+            </span>
+        </header>
+
+        <!-- TWO COLUMN LAYOUT -->
+        <div class="education-layout">
+
+            <!-- LEFT: EDUCATION CARD -->
+            <article class="education-card">
+
+                <div class="tape tape-top"></div>
+
+                <div class="card-topline">
+                    <span class="card-label">MY ACADEMIC JOURNEY</span>
+                    <span class="card-star">✳</span>
+                </div>
+
+                <span class="education-period">
+                    {{ education.period }}
+                </span>
+
+                <div class="institution-row">
+
+                    <div class="institution-logo">
+                        <img src="/assets/images/ipb-logo.png" alt="IPB University Logo" (error)="onLogoError($event)">
+                    </div>
+
+                    <div class="institution-details">
+                        <h3>{{ education.institution }}</h3>
+                        <p>{{ education.location }}</p>
+                    </div>
+
+                </div>
+
+                <div class="card-divider"></div>
+
+                <div class="degree-info">
+                    <span class="info-label">DEGREE</span>
+
+                    <h4>
+                        Bachelor of Applied
+                        <span>Software Engineering</span>
+                        Technology
+                    </h4>
+                </div>
+
+                <div class="gpa-sticker">
+                    <span class="gpa-label">Cumulative GPA</span>
+                    <span class="gpa-value">3.50 / 4.00</span>
+                </div>
+        
+        </article>
+
+        <!-- RIGHT: ACADEMIC SCOPE -->
+        <article class="scope-paper">
+
+            <div class="binder-rings">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="scope-content">
+
+                <div class="scope-heading">
+                    <span class="info-label">WHAT I HAVE LEARNED</span>
+                    <h3>Academic Scope<span>.</span></h3>
+                </div>
+
+                <!-- SCOPE LIST -->
+                <div class="scope-list">
+
+                    @for (scope of education.scopes; track scope.label; let i = $index) {
+                    <div class="scope-item">
+
+                        <span class="scope-number">
+                            {{ (i + 1).toString().padStart(2, '0') }}
+                        </span>
+
+                        <div class="scope-description">
+                            <h4>{{ scope.label }}</h4>
+                            <p>{{ scope.description }}</p>
+                        </div>
+
+                    </div>
+                    }
+
+                </div>
+
+                <!-- TECHNOLOGY AREA -->
+                <div class="technology-area">
+
+                    <span class="info-label">
+                        TOOLS & TECHNOLOGIES
+                    </span>
+
+                    <div class="technology-list">
+
+                        @for (tech of coreTools; track tech) {
+                        <span class="technology-tag">
+                            {{ tech }}
+                        </span>
+                        }
+
+                        <button #toolsButton type="button" class="view-all-tools" (click)="toggleToolsPopup()"
+                            [attr.aria-expanded]="showAllTools">
+
+                            View All ↗
+
+                        </button>
+
+                    </div>
+
+                    <!-- COURSEWORK POPUP -->
+                    @if (showAllTools) {
+                    <div #toolsPopup class="coursework-popover" [ngClass]="popupDirection === 'top'
+                                ? 'popup-top'
+                                : 'popup-bottom'" (click)="$event.stopPropagation()">
+
+                        <!-- STICKY HEADER -->
+                        <div class="coursework-modal-header">
+
+                            <h3>Tech Stack and Tools</h3>
+
+                            <button type="button" class="modal-close" aria-label="Close popup"
+                                (click)="closeToolsPopup()">
+                                ✕
+                            </button>
+
+                        </div>
+
+                        <!-- SCROLLABLE BODY -->
+                        <div class="coursework-popover-body custom-scrollbar">
+
+                            <div class="coursework-category">
+                                <span class="category-badge badge-web">
+                                    Web & Programming
+                                </span>
+
+                                <div class="coursework-tags">
+                                    @for (tool of webTools; track tool) {
+                                    <span>{{ tool }}</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="coursework-category">
+                                <span class="category-badge badge-database">
+                                    Database
+                                </span>
+
+                                <div class="coursework-tags">
+                                    @for (tool of databaseTools; track tool) {
+                                    <span>{{ tool }}</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="coursework-category">
+                                <span class="category-badge badge-design">
+                                    Design & Modeling
+                                </span>
+
+                                <div class="coursework-tags">
+                                    @for (tool of designTools; track tool) {
+                                    <span>{{ tool }}</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="coursework-category">
+                                <span class="category-badge badge-productivity">
+                                    Project Management & Productivity
+                                </span>
+
+                                <div class="coursework-tags">
+                                    @for (tool of productivityTools; track tool) {
+                                    <span>{{ tool }}</span>
+                                    }
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- FOOTER QUOTE -->
+    <div class="education-footer-wrapper">
+        <div class="education-footer-note">
+            <p>A little progress every day adds up to big results.</p>
+        </div>
+    </div>
+
+    </div>
+
+</section>
+}

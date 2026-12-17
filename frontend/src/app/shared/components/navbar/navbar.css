@@ -1,0 +1,21 @@
+:host {
+    display: block;
+}
+
+.nav-link {
+    color: #5D483B;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.nav-link:hover {
+    color: #E87A5D;
+}
+
+@media (max-width: 640px) {
+    :host nav {
+        padding: 10px 12px;
+    }
+}

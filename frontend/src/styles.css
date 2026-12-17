@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Nunito Sans', sans-serif;
+
+    --color-paper: #FDF6E3;
+    --color-mustard: #E8B949;
+    --color-ink: #3E2723;
+    --color-pink: #F7C5D0;
+    --color-blue: #B8D8E8;
+    --color-mint: #C5E5C5;
+    --color-terracotta: #E87A5D;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #3E2723;
+    font-family: var(--font-body);
+    background-color: #E8B949;
+
+    background-image: radial-gradient(circle,
+            #B8860B 2.5px,
+            transparent 3px);
+
+    background-size: 24px 24px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+}
