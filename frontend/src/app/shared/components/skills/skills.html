@@ -1,0 +1,111 @@
+
+<section class="skills-section" id="skills">
+    <div class="skills-heading">
+        <h2 class="skills-title">
+            <span class="skills-title-main">Skills &amp;</span>
+            <span class="skills-title-label">Tools</span>
+        </h2>
+    </div>
+
+    @if (loading) {
+        <p class="skills-status">Preparing skills and tools...</p>
+    } @else if (error) {
+        <p class="skills-status">{{ error }}</p>
+    } @else {
+        <div class="skills-layout">
+            <div class="soft-notebook">
+                <div class="notebook-cover">
+                    <div class="spiral-binding">
+                        @for (ring of [1, 2, 3, 4, 5, 6, 7, 8]; track ring) {
+                            <span class="spiral-ring"></span>
+                        }
+                    </div>
+
+                    <div class="notebook-page">
+                        <div class="soft-skills-tab">SOFT SKILLS</div>
+
+                        <div class="soft-skills-grid">
+                            @for (skill of softSkills; track trackBySkill($index, skill)) {
+                                <div
+                                    class="soft-skill-sticker"
+                                    [class.wide-sticker]="skill.name === 'Attention to Detail'">
+
+                                    <span
+                                        class="soft-skill-icon"
+                                        [innerHTML]="getSoftSkillIcon(skill.name)">
+                                    </span>
+
+                                    <span class="soft-skill-name">
+                                        {{ skill.name }}
+                                    </span>
+
+                                    <span class="sticker-sparkle">✦</span>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="notebook-page-decoration">✦</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-column">
+                <div class="jar-scene">
+                    <div class="cork-lid">
+                        <span class="cork-texture"></span>
+                    </div>
+
+                    <div class="jar-neck"></div>
+
+                    <div class="jar-glass">
+                        <div class="jar-tape">
+                            <span>TECH &amp; TOOLS</span>
+                        </div>
+
+                        <div #jarArea class="jar-inner">
+                            <canvas
+                                #physicsCanvas
+                                class="physics-canvas"
+                                aria-label="Drag and throw the skill candies">
+                            </canvas>
+
+                            @for (candy of candies; track trackByCandy($index, candy)) {
+                                <div
+                                    class="tech-candy"
+                                    [attr.data-candy-id]="candy.id"
+                                    [style.background]="candy.color"
+                                    [style.width.px]="candy.radius * 2"
+                                    [style.height.px]="candy.radius * 2">
+
+                                    <div class="candy-gloss"></div>
+
+                                    <div
+                                        class="candy-icon"
+                                        [innerHTML]="candy.icon">
+                                    </div>
+
+                                    <span class="candy-name">
+                                        {{ candy.shortName }}
+                                    </span>
+                                </div>
+                            }
+
+                            @if (tooltipVisible) {
+                                <div
+                                    class="candy-tooltip"
+                                    [style.left.px]="tooltipX"
+                                    [style.top.px]="tooltipY">
+                                    {{ tooltipText }}
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="jar-base">
+                        <span>✦ Drag the candies to play! ✦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</section>

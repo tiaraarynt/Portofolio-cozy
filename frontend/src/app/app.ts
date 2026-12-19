@@ -7,6 +7,8 @@ import { OrganizationComponent } from './shared/components/organization/organiza
 import { WorkExperienceComponent } from './shared/components/work-experience/work-experience';
 import { ProjectsComponent } from './shared/components/projects/projects';
 import { CertificationsComponent } from './shared/components/certifications/certifications';
+import { SkillsComponent } from './shared/components/skills/skills';
+
 
 @Component({
   selector: 'app-root',
@@ -18,7 +20,8 @@ import { CertificationsComponent } from './shared/components/certifications/cert
     OrganizationComponent,
     WorkExperienceComponent,
     ProjectsComponent,
-    CertificationsComponent
+    CertificationsComponent,
+    SkillsComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

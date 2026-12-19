@@ -1,0 +1,808 @@
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.skills-section {
+    position: relative;
+    width: 100%;
+    padding: 50px 24px 80px;
+    color: #3E2723;
+}
+
+/* =========================
+   SECTION HEADING
+========================= */
+
+.skills-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 42px;
+}
+
+.skills-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+}
+
+.skills-title-main,
+.skills-title-label {
+    font-size: clamp(2.4rem, 4vw, 3.25rem);
+    line-height: 1.2;
+}
+
+.skills-title-main {
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    color: #3E2723;
+}
+
+.skills-title-label {
+    display: inline-block;
+    padding: 6px 24px;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 #3E2723;
+    transform: rotate(-1.5deg);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #3E2723;
+}
+
+.skills-status {
+    text-align: center;
+    color: #80664E;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+}
+
+/* =========================
+   TWO-COLUMN LAYOUT
+========================= */
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    gap: 32px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.soft-notebook,
+.tech-column {
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+}
+
+/* =========================
+   LEFT: NOTEBOOK
+========================= */
+
+.soft-notebook {
+    min-width: 0;
+}
+
+.notebook-cover {
+    position: relative;
+    width: 100%;
+    min-height: 470px;
+    padding: 30px 13px 14px;
+    overflow: visible;
+    background: #9E7852;
+    border: 2.5px solid #3E2723;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 #3E2723;
+}
+
+.spiral-binding {
+    position: absolute;
+    top: -13px;
+    left: 20px;
+    right: 20px;
+    z-index: 5;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+}
+
+.spiral-ring {
+    position: relative;
+    width: 13px;
+    height: 29px;
+    flex-shrink: 0;
+    border: 3px solid #D6A84B;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow:
+        inset 1px 0 1px rgba(255, 255, 255, 0.65),
+        1px 1px 1px rgba(62, 39, 35, 0.35);
+}
+
+.notebook-page {
+    position: relative;
+    min-height: 420px;
+    height: 100%;
+    padding: 44px 16px 24px;
+    overflow: hidden;
+    background-color: #FFFDF5;
+    border: 1.5px solid #3E2723;
+    border-radius: 11px;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 34px,
+        rgba(126, 158, 171, 0.22) 35px,
+        transparent 36px
+    );
+}
+
+.notebook-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 30px;
+    width: 1px;
+    background: rgba(215, 130, 116, 0.35);
+}
+
+/* =========================
+   SOFT SKILLS TAB
+========================= */
+
+.soft-skills-tab {
+    position: relative;
+    z-index: 1;
+    width: fit-content;
+    margin: 0 auto 25px;
+    padding: 8px 22px;
+    background: #BBF7D0;
+    border: 2px solid #3E2723;
+    border-radius: 5px;
+    box-shadow: 3px 3px 0 rgba(62, 39, 35, 0.25);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 1000;
+    letter-spacing: 1.5px;
+    color: #3E2723;
+    transform: rotate(-1deg);
+}
+
+/* =========================
+   SOFT SKILLS GRID
+========================= */
+
+.soft-skills-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 12px;
+    padding: 0 3px;
+}
+
+.soft-skill-sticker {
+    position: relative;
+    min-width: 0;
+    min-height: 94px;
+    padding: 10px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #FFF9E9;
+    border: 1.5px dashed #8C735C;
+    border-radius: 7px;
+    box-shadow: 2px 3px 0 rgba(62, 39, 35, 0.12);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.soft-skill-sticker:nth-child(3n + 1) {
+    transform: rotate(-1deg);
+}
+
+.soft-skill-sticker:nth-child(3n + 2) {
+    transform: rotate(1deg);
+}
+
+.soft-skill-sticker:hover {
+    transform: translateY(-4px) rotate(0deg);
+    box-shadow: 3px 6px 0 rgba(62, 39, 35, 0.16);
+}
+
+.soft-skill-sticker.wide-sticker {
+    grid-column: 1 / -1;
+    width: 75%;
+    justify-self: center;
+    transform: rotate(-0.5deg);
+}
+
+/* =========================
+   SOFT SKILL ICONS
+========================= */
+
+.soft-skill-icon {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+:host ::ng-deep .soft-skill-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    stroke: #3E2723;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.soft-skill-name {
+    max-width: 100%;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #4A382E;
+    text-align: center;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.sticker-sparkle {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 9px;
+    color: #B58B49;
+}
+
+.notebook-page-decoration {
+    position: absolute;
+    right: 15px;
+    bottom: 9px;
+    color: #B58B49;
+    font-size: 15px;
+}
+
+/* =========================
+   RIGHT: CANDY JAR
+========================= */
+
+.tech-column {
+    justify-content: center;
+    align-items: center;
+}
+
+.jar-scene {
+    position: relative;
+    width: 100%;
+    max-width: 670px;
+    padding: 25px 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =========================
+   CORK LID
+========================= */
+
+.cork-lid {
+    position: relative;
+    z-index: 4;
+    width: 55%;
+    height: 35px;
+    margin-bottom: -4px;
+    background:
+        radial-gradient(ellipse at 25% 35%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 70% 65%, rgba(62,39,35,.12) 0 2px, transparent 3px),
+        #B98D5D;
+    border: 2.5px solid #3E2723;
+    border-radius: 12px 12px 6px 6px;
+    box-shadow: 2px 3px 0 rgba(62, 39, 35, 0.25);
+}
+
+.cork-texture {
+    position: absolute;
+    inset: 5px 12px;
+    border-top: 1px dashed rgba(62, 39, 35, 0.35);
+    border-bottom: 1px dashed rgba(62, 39, 35, 0.25);
+}
+
+/* =========================
+   JAR NECK
+========================= */
+
+.jar-neck {
+    position: relative;
+    z-index: 3;
+    width: 65%;
+    height: 17px;
+    margin-bottom: -3px;
+    background: rgba(255, 255, 255, 0.42);
+    border: 2.5px solid #3E2723;
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+}
+
+/* =========================
+   GLASS BODY
+========================= */
+
+.jar-glass {
+    position: relative;
+    width: 100%;
+    height: 465px;
+    padding: 0 15px 14px;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(255, 255, 255, 0.12) 17%,
+        rgba(255, 255, 255, 0.08) 78%,
+        rgba(255, 255, 255, 0.36) 100%
+    );
+    border: 2.5px solid #3E2723;
+    border-radius: 30px 30px 48px 48px;
+    box-shadow:
+        inset 8px 0 12px rgba(255, 255, 255, 0.55),
+        inset -8px 0 12px rgba(255, 255, 255, 0.38),
+        5px 6px 0 rgba(62, 39, 35, 0.2);
+}
+
+.jar-glass::before {
+    content: '';
+    position: absolute;
+    top: 65px;
+    left: 17px;
+    width: 12px;
+    height: 230px;
+    z-index: 3;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.48);
+    border-radius: 50%;
+    transform: rotate(5deg);
+    filter: blur(1px);
+}
+
+.jar-glass::after {
+    content: '';
+    position: absolute;
+    top: 110px;
+    right: 17px;
+    width: 5px;
+    height: 150px;
+    z-index: 3;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: rotate(-7deg);
+}
+
+/* =========================
+   JAR LABEL
+========================= */
+
+.jar-tape {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    z-index: 6;
+    transform: translateX(-50%) rotate(-1deg);
+    padding: 8px 22px;
+    white-space: nowrap;
+    background: #FDF6E3;
+    border: 1.5px solid #8C735C;
+    box-shadow: 2px 3px 0 rgba(62, 39, 35, 0.16);
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 1000;
+    letter-spacing: 1.5px;
+    color: #3E2723;
+}
+
+.jar-tape::before,
+.jar-tape::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    width: 27px;
+    height: 9px;
+    background: rgba(255, 239, 194, 0.8);
+    border: 1px solid rgba(140, 98, 57, 0.25);
+}
+
+.jar-tape::before {
+    left: -12px;
+    transform: rotate(-35deg);
+}
+
+.jar-tape::after {
+    right: -12px;
+    transform: rotate(35deg);
+}
+
+/* =========================
+   PHYSICS AREA
+========================= */
+
+.jar-inner {
+    position: absolute;
+    top: 55px;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    overflow: hidden;
+    border-radius: 18px 18px 40px 40px;
+    touch-action: pan-y;
+}
+
+.physics-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+.physics-canvas:active {
+    cursor: grabbing;
+}
+
+/* =========================
+   CANDY ELEMENTS
+========================= */
+
+.tech-candy {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    /* Width dan height mengikuti radius Matter.js dari Angular */
+    box-sizing: border-box;
+    padding: 7px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+
+    border: 1.5px solid rgba(62, 39, 35, 0.65);
+    border-radius: 50%;
+
+    box-shadow:
+        inset -4px -5px 8px rgba(62, 39, 35, 0.12),
+        inset 3px 3px 7px rgba(255, 255, 255, 0.8),
+        2px 4px 5px rgba(62, 39, 35, 0.18);
+
+    pointer-events: none;
+    user-select: none;
+    will-change: left, top, transform;
+}
+
+.candy-gloss {
+    position: absolute;
+    top: 10px;
+    left: 18px;
+    width: 27px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    transform: rotate(-35deg);
+}
+
+.candy-icon {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:host ::ng-deep .candy-icon svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    stroke: #3E2723;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+:host ::ng-deep .candy-icon img.candy-brand-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.candy-name {
+    position: relative;
+    z-index: 1;
+    max-width: 94%;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 1000;
+    line-height: 1.1;
+    text-align: center;
+    color: #3E2723;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+}
+
+/* =========================
+   TOOLTIP
+========================= */
+
+.candy-tooltip {
+    position: absolute;
+    z-index: 8;
+    transform: translate(-50%, -100%);
+    max-width: 220px;
+    width: max-content;
+    padding: 6px 10px;
+    background: #FDF6E3;
+    border: 1.5px solid #3E2723;
+    border-radius: 6px;
+    box-shadow: 2px 2px 0 #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #3E2723;
+    white-space: normal;
+    pointer-events: none;
+}
+
+/* =========================
+   WOODEN BASE
+========================= */
+
+.jar-base {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    min-height: 43px;
+    margin-top: -2px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #B98D5D;
+    border: 2px solid #3E2723;
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: 4px 5px 0 #3E2723;
+}
+
+.jar-base span {
+    padding: 4px 10px;
+    background: #FDF6E3;
+    border: 1px dashed #8C6239;
+    border-radius: 4px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    color: #3E2723;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE: TABLET
+========================= */
+
+@media (max-width: 900px) {
+    .skills-layout {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 620px;
+        gap: 45px;
+    }
+
+    .notebook-cover {
+        min-height: 430px;
+    }
+
+    .notebook-page {
+        min-height: 380px;
+    }
+
+    .jar-scene {
+        max-width: 620px;
+    }
+}
+
+/* =========================
+   RESPONSIVE: MOBILE
+========================= */
+
+@media (max-width: 600px) {
+    .skills-section {
+        padding: 38px 16px 60px;
+    }
+
+    .skills-heading {
+        margin-bottom: 32px;
+    }
+
+    .skills-title {
+        gap: 9px;
+    }
+
+    .skills-title-main,
+    .skills-title-label {
+        font-size: clamp(2.2rem, 8vw, 2.8rem);
+    }
+
+    .skills-title-label {
+        padding: 6px 20px;
+    }
+
+    .notebook-cover {
+        min-height: 420px;
+        padding: 27px 10px 12px;
+    }
+
+    .notebook-page {
+        min-height: 380px;
+        padding: 42px 10px 20px;
+    }
+
+    .soft-skills-grid {
+        gap: 14px 9px;
+    }
+
+    .soft-skill-sticker {
+        min-height: 88px;
+    }
+
+    .soft-skill-name {
+        font-size: 10px;
+    }
+
+    .jar-scene {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .jar-glass {
+        height: 620px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .jar-inner {
+        left: 5px;
+        right: 5px;
+        bottom: 8px;
+        touch-action: pan-y;
+    }
+
+    /* Mobile candy: 64px mengikuti radius 32px */
+    .tech-candy {
+        padding: 4px;
+        gap: 2px;
+    }
+
+    .candy-gloss {
+        top: 7px;
+        left: 11px;
+        width: 20px;
+        height: 7px;
+    }
+
+    .candy-icon {
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+    }
+
+    :host ::ng-deep .candy-icon svg {
+        width: 21px;
+        height: 21px;
+        min-width: 21px;
+        min-height: 21px;
+    }
+
+    :host ::ng-deep .candy-icon img.candy-brand-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .candy-name {
+        max-width: 94%;
+        font-size: 7.5px;
+        line-height: 1;
+        white-space: nowrap;
+        letter-spacing: -0.02em;
+    }
+
+    .candy-tooltip {
+        max-width: 170px;
+        font-size: 9px;
+    }
+
+    .jar-base {
+        width: 94%;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+    .skills-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .skills-layout {
+        gap: 36px;
+    }
+
+    .jar-glass {
+        height: 600px;
+    }
+
+    .jar-tape {
+        padding: 7px 17px;
+        font-size: 11px;
+    }
+
+    .soft-skill-sticker {
+        padding: 8px 5px;
+    }
+
+    .soft-skill-name {
+        font-size: 9px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .soft-skill-sticker {
+        transition: none;
+    }
+}
