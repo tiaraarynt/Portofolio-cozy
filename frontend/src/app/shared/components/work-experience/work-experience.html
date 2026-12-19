@@ -1,0 +1,199 @@
+<section class="work-section" id="work-experience" style="scroll-margin-top: 110px;">
+    <div class="work-container">
+
+        <!-- HEADER -->
+        <div class="work-header">
+
+            <div class="header-instruction">
+                ✳ Select an experience card ✳
+            </div>
+
+            <div class="work-nameplate">
+                <div class="work-pushpin"></div>
+
+                <div class="work-stamp">✦</div>
+
+                <div class="work-ribbon">
+                    <div class="work-title-row">
+                        <span class="ribbon-label">WORK</span>
+                        <h2>Experience</h2>
+                    </div>
+
+                    <p>PROFESSIONAL HISTORY</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LOADING -->
+        @if (loading) {
+        <p class="status-message">
+            Preparing professional notes...
+        </p>
+        }
+
+        <!-- ERROR -->
+        @else if (error) {
+        <p class="status-message">
+            {{ error }}
+        </p>
+        }
+
+        <!-- EXPERIENCE CONTENT -->
+        @else {
+        <div class="work-layout">
+
+            <!-- LEFT: EXPERIENCE TICKETS -->
+            <div class="experience-list">
+
+                @for (experience of experiences; track experience.id; let i = $index) {
+                <button type="button" class="experience-ticket"
+                    [class.active]="selectedExperience?.id === experience.id"
+                    [style.--ticket-color]="experience.badgeColor" [style.--ticket-index]="i"
+                    (click)="selectExperience(experience)">
+
+                    <span class="ticket-pin"></span>
+
+                    <div class="ticket-content">
+
+                        <div class="ticket-logo">
+                            @if (experience.logoPath) {
+                            <img [src]="experience.logoPath" [alt]="experience.company + ' logo'">
+                            } @else {
+                            <span>
+                                {{ experience.company.charAt(0) }}
+                            </span>
+                            }
+                        </div>
+
+                        <div class="ticket-info">
+                            <h3>{{ experience.position }}</h3>
+
+                            <p class="ticket-company">
+                                {{ experience.company }}
+                            </p>
+
+                            <span class="ticket-period">
+                                {{ experience.period }}
+                            </span>
+                        </div>
+
+                        <span class="ticket-arrow">↗</span>
+
+                    </div>
+                </button>
+                }
+
+            </div>
+
+            <!-- RIGHT: CLIPBOARD -->
+            @if (selectedExperience) {
+            <div class="work-clipboard">
+
+                <div class="clipboard-wood">
+
+                    <!-- METAL CLIP -->
+                    <div class="clipboard-clip">
+                        <div class="clip-handle"></div>
+                        <div class="clip-base"></div>
+                    </div>
+
+                    <!-- WASHI TAPE -->
+                    <div class="clipboard-washi"></div>
+
+                    <!-- PAPER -->
+                    <div class="clipboard-paper">
+
+                        <!-- PAPER HEADER -->
+                        <div class="paper-header">
+
+                            <div class="paper-company-logo">
+                                @if (selectedExperience.logoPath) {
+                                <img [src]="selectedExperience.logoPath" [alt]="selectedExperience.company + ' logo'">
+                                } @else {
+                                <span>
+                                    {{ selectedExperience.company.charAt(0) }}
+                                </span>
+                                }
+                            </div>
+
+                            <div class="paper-heading">
+                                <span class="paper-label">
+                                    EXPERIENCE RECORD
+                                </span>
+
+                                <h3>
+                                    {{ selectedExperience.position }}
+                                </h3>
+
+                                <p>
+                                    {{ selectedExperience.company }}
+                                </p>
+                            </div>
+
+                            <div class="paper-period" [style.background-color]="selectedExperience.badgeColor">
+                                <span>✦</span>
+                                {{ selectedExperience.period }}
+                            </div>
+
+                        </div>
+
+                        <div class="paper-divider"></div>
+
+                        <!-- CONTRIBUTIONS -->
+                        <div class="paper-section">
+
+                            <h4>
+                                Key Contributions
+                            </h4>
+
+                            <ul class="contribution-list">
+                                @for (
+                                contribution of selectedExperience.contributions;
+                                track $index
+                                ) {
+                                <li>{{ contribution }}</li>
+                                }
+                            </ul>
+
+                        </div>
+
+                        <div class="paper-divider"></div>
+
+                        <!-- TOOLS & SKILLS -->
+                        <div class="paper-section">
+
+                            <h4>
+                                Tools and Skills
+                            </h4>
+
+                            <div class="experience-tags">
+                                @for (
+                                tag of selectedExperience.tags;
+                                track tag;
+                                let i = $index
+                                ) {
+                                <span [style.--tag-index]="i">
+                                    {{ tag }}
+                                </span>
+                                }
+                            </div>
+
+                        </div>
+
+                        <!-- PAPER FOOTER -->
+                        <div class="paper-bottom">
+                            <span>END OF RECORD</span>
+                            <span>✿</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            }
+
+        </div>
+        }
+
+    </div>
+</section>

@@ -1,0 +1,887 @@
+/* =========================================
+   WORK EXPERIENCE SECTION
+========================================= */
+
+.work-section {
+    position: relative;
+    width: 100%;
+    padding: 100px 6%;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.work-container {
+    position: relative;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.work-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 55px;
+}
+
+/* Nameplate */
+
+.work-nameplate {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px 12px 13px;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 5px;
+    box-shadow: 5px 5px 0 #3E2723;
+    transform: rotate(1deg);
+}
+
+/* Blue stamp */
+
+.work-stamp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #B8D8E8;
+    border: 2px dashed #3E2723;
+    border-radius: 50%;
+    color: #3E2723;
+    font-size: 25px;
+}
+
+/* Ribbon */
+
+.work-ribbon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.work-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ribbon-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    background: #3E2723;
+    border-radius: 3px;
+    color: #FDF6E3;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.work-ribbon h2 {
+    margin: 0;
+    color: #3E2723;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1;
+}
+
+.work-ribbon p {
+    margin: 0;
+    color: #795548;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+/* Pushpin */
+
+.work-pushpin {
+    position: absolute;
+    top: -8px;
+    left: 15px;
+    right: auto;
+    width: 13px;
+    height: 13px;
+    background: #E87A5D;
+    border: 2px solid #3E2723;
+    border-radius: 50%;
+    box-shadow: 1px 2px 0 #3E2723;
+}
+
+/* Header instruction */
+
+.header-instruction {
+    padding: 10px 17px;
+    background: #FDF6E3;
+    border: 1.5px dashed #3E2723;
+    border-radius: 999px;
+    color: #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.work-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: 45px;
+}
+
+/* =========================================
+   LEFT: EXPERIENCE TICKETS
+========================================= */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.experience-ticket {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 17px 18px;
+    overflow: visible;
+    background: #FDF6E3;
+    border: 2px solid #3E2723;
+    border-radius: 5px;
+    box-shadow: 3px 4px 0 rgba(62, 39, 35, 0.55);
+    text-align: left;
+    cursor: pointer;
+
+    transform: rotate(0deg);
+    transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 220ms ease,
+        box-shadow 220ms ease;
+}
+
+/* Stagger reveal */
+
+.experience-ticket {
+    opacity: 0;
+    translate: -15px 0;
+    transition:
+        opacity 500ms ease,
+        translate 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 220ms ease,
+        box-shadow 220ms ease;
+    transition-delay: calc(var(--ticket-index) * 80ms);
+}
+
+.work-section.is-visible .experience-ticket {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Inactive hover */
+
+.experience-ticket:not(.active):hover {
+    background: #FFF9EA;
+    transform: translateX(6px);
+    box-shadow: 4px 5px 0 rgba(62, 39, 35, 0.45);
+}
+
+/* Active ticket */
+
+.experience-ticket.active {
+    background: var(--ticket-color, #FDF6E3);
+    transform: rotate(-1deg) translateX(6px);
+    box-shadow: 5px 5px 0 #3E2723;
+    z-index: 2;
+}
+
+.experience-ticket.active:hover {
+    transform: rotate(-1deg) translateX(6px);
+}
+
+/* Active pushpin */
+
+.ticket-pin {
+    position: absolute;
+    top: -9px;
+    right: 17px;
+    z-index: 3;
+    width: 17px;
+    height: 17px;
+    background: #E87A5D;
+    border: 2px solid #3E2723;
+    border-radius: 50%;
+    box-shadow: 1px 2px 0 #3E2723;
+    animation: pin-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.ticket-pin::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    width: 4px;
+    height: 7px;
+    background: #795548;
+    border-radius: 0 0 3px 3px;
+    transform: rotate(-12deg);
+}
+
+@keyframes pin-pop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Ticket content */
+
+.ticket-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ticket-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    overflow: hidden;
+    background: #FFFDF6;
+    border: 1.5px solid #3E2723;
+    border-radius: 5px;
+    color: #3E2723;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.ticket-logo img {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    object-fit: contain;
+}
+
+.ticket-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ticket-info h3 {
+    margin: 0 0 4px;
+    color: #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.35;
+}
+
+.ticket-company {
+    margin: 0 0 9px;
+    color: #795548;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Date pill */
+
+.ticket-period {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    background: rgba(253, 246, 227, 0.75);
+    border: 1px solid #3E2723;
+    border-radius: 999px;
+    color: #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.ticket-arrow {
+    flex-shrink: 0;
+    color: #3E2723;
+    font-size: 19px;
+    font-weight: 900;
+    opacity: 0.65;
+    transition: transform 200ms ease;
+}
+
+.experience-ticket:hover .ticket-arrow {
+    transform: translate(2px, -2px);
+}
+
+/* =========================================
+   RIGHT: CLIPBOARD
+========================================= */
+
+.work-clipboard {
+    position: relative;
+    padding: 28px 20px 20px;
+    background: #A96F45;
+    border: 3px solid #3E2723;
+    border-radius: 10px;
+    box-shadow:
+        7px 8px 0 #3E2723,
+        inset 0 0 0 4px rgba(253, 246, 227, 0.15);
+
+    opacity: 0;
+    translate: 20px 0;
+    transition:
+        opacity 650ms ease 180ms,
+        translate 650ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.work-section.is-visible .work-clipboard {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.clipboard-wood {
+    position: relative;
+    padding-top: 27px;
+}
+
+/* =========================================
+   RETRO METAL CLIP
+========================================= */
+
+.clipboard-clip {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    z-index: 5;
+    width: 112px;
+    height: 48px;
+    background: linear-gradient(
+        180deg,
+        #F4E7C8 0%,
+        #C6B99E 45%,
+        #968A75 100%
+    );
+    border: 2px solid #3E2723;
+    border-radius: 12px 12px 7px 7px;
+    box-shadow: 2px 4px 0 rgba(62, 39, 35, 0.75);
+    transform: translateX(-50%);
+}
+
+.clip-handle {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 43px;
+    height: 26px;
+    background: linear-gradient(
+        180deg,
+        #F9F0D9,
+        #B8AA8F
+    );
+    border: 2px solid #3E2723;
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    transform: translateX(-50%);
+}
+
+.clip-base {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    width: 70px;
+    height: 7px;
+    background: #8C806B;
+    border: 1.5px solid #3E2723;
+    border-radius: 999px;
+    transform: translateX(-50%);
+}
+
+/* =========================================
+   PINK WASHI TAPE
+========================================= */
+
+.clipboard-washi {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    z-index: 4;
+    width: 110px;
+    height: 25px;
+    background: #F7C5D0;
+    border: 1.5px solid #3E2723;
+    opacity: 0.95;
+    transform: translateX(-50%) rotate(-2deg);
+    clip-path: polygon(
+        0 8%,
+        5% 0,
+        95% 5%,
+        100% 0,
+        97% 100%,
+        3% 95%
+    );
+}
+
+/* =========================================
+   PAPER
+========================================= */
+
+.clipboard-paper {
+    position: relative;
+    padding: 35px 30px 30px;
+    background-color: #FDF6E3;
+    background-image: radial-gradient(
+        rgba(121, 85, 72, 0.15) 0.7px,
+        transparent 0.7px
+    );
+    background-size: 13px 13px;
+    border: 1.5px solid #3E2723;
+    border-radius: 3px;
+    box-shadow: 2px 3px 0 rgba(62, 39, 35, 0.3);
+
+    transform-origin: top center;
+    animation: paper-change 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes paper-change {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   PAPER HEADER
+========================================= */
+
+.paper-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.paper-company-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    overflow: hidden;
+    background: #FFFDF6;
+    border: 1.5px solid #3E2723;
+    border-radius: 5px;
+    color: #3E2723;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.paper-company-logo img {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    object-fit: contain;
+}
+
+.paper-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.paper-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #A06C50;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+}
+
+.paper-heading h3 {
+    margin: 0 0 5px;
+    color: #3E2723;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.paper-heading p {
+    margin: 0;
+    color: #795548;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Date badge on the right */
+
+.paper-period {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 5px;
+    margin-left: auto;
+    padding: 5px 10px;
+    background: #F7C5D0;
+    border: 1.5px solid #3E2723;
+    border-radius: 999px;
+    color: #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* =========================================
+   PAPER DIVIDERS
+========================================= */
+
+.paper-divider {
+    width: 100%;
+    margin: 23px 0;
+    border-top: 1.5px dashed rgba(62, 39, 35, 0.45);
+}
+
+/* =========================================
+   PAPER SECTIONS
+========================================= */
+
+.paper-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 15px;
+    color: #3E2723;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.paper-section h4 span {
+    color: #D68C55;
+    font-size: 15px;
+}
+
+/* Contributions */
+
+.contribution-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contribution-list li {
+    position: relative;
+    padding-left: 21px;
+    color: #59413A;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.75;
+}
+
+.contribution-list li::before {
+    content: '✦';
+    position: absolute;
+    top: 1px;
+    left: 0;
+    color: #D68C55;
+    font-size: 12px;
+}
+
+/* =========================================
+   TOOLS & SKILLS TAGS
+========================================= */
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.experience-tags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    background: #B8D8E8;
+    border: 1.5px solid #3E2723;
+    border-radius: 5px;
+    box-shadow: 2px 2px 0 rgba(62, 39, 35, 0.35);
+    color: #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+
+    transform: rotate(-1deg);
+    transition:
+        background 200ms ease,
+        transform 200ms ease;
+}
+
+.experience-tags span:nth-child(even) {
+    background: #F7C5D0;
+    transform: rotate(1deg);
+}
+
+.experience-tags span:nth-child(3n) {
+    background: #C5E5C5;
+}
+
+.experience-tags span:hover {
+    background: #F8DFA0;
+}
+
+.experience-tags span:nth-child(odd):hover {
+    transform: rotate(3deg);
+}
+
+.experience-tags span:nth-child(even):hover {
+    transform: rotate(-3deg);
+}
+
+/* =========================================
+   PAPER FOOTER
+========================================= */
+
+.paper-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(62, 39, 35, 0.35);
+}
+
+.paper-bottom span:first-child {
+    color: #A06C50;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+}
+
+.paper-bottom span:last-child {
+    color: #D68C55;
+    font-size: 18px;
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status-message {
+    padding: 30px;
+    color: #3E2723;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .work-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 45px;
+    }
+
+    .experience-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .experience-ticket.active {
+        transform: rotate(-1deg) translateX(3px);
+    }
+
+    .work-clipboard {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+    }
+}
+
+/* =========================================
+   RESPONSIVE: HEADER
+========================================= */
+
+@media (min-width: 768px) {
+
+    .work-ribbon h2 {
+        font-size: 3rem;
+    }
+
+    .ribbon-label {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .work-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 22px;
+        margin-bottom: 40px;
+    }
+
+    .work-nameplate {
+        align-self: flex-end;
+    }
+
+    .header-instruction {
+        align-self: flex-start;
+    }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .work-section {
+        padding: 75px 5%;
+    }
+
+    .work-nameplate {
+        gap: 8px;
+        padding: 10px 20px 10px 10px;
+    }
+
+    .work-stamp {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .work-title-row {
+        gap: 8px;
+    }
+
+    .work-ribbon h2 {
+        font-size: 2rem;
+    }
+
+    .ribbon-label {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .work-ribbon p {
+        font-size: 8px;
+    }
+
+    .experience-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .work-clipboard {
+        padding: 25px 12px 12px;
+    }
+
+    .clipboard-paper {
+        padding: 32px 17px 22px;
+    }
+
+    .paper-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .paper-heading {
+        flex-basis: calc(100% - 75px);
+    }
+
+    .paper-heading h3 {
+        font-size: 18px;
+    }
+
+    .paper-period {
+        margin-left: 0;
+    }
+
+    .paper-divider {
+        margin: 18px 0;
+    }
+
+    .contribution-list li {
+        font-size: 12px;
+    }
+
+    .experience-tags {
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experience-ticket,
+    .work-clipboard,
+    .experience-tags span {
+        animation: none !important;
+        transition: none !important;
+        translate: none !important;
+    }
+
+    .experience-ticket,
+    .work-clipboard {
+        opacity: 1;
+    }
+
+    .clipboard-paper {
+        animation: none !important;
+    }
+
+    .ticket-pin {
+        animation: none !important;
+    }
+}

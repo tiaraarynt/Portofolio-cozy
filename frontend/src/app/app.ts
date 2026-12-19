@@ -1,14 +1,26 @@
+
 import { Component } from '@angular/core';
 import { Navbar } from './shared/components/navbar/navbar';
 import { Hero } from './shared/components/hero/hero';
 import { Education } from './shared/components/education/education';
 import { OrganizationComponent } from './shared/components/organization/organization';
+import { WorkExperienceComponent } from './shared/components/work-experience/work-experience';
+import { ProjectsComponent } from './shared/components/projects/projects';
+import { CertificationsComponent } from './shared/components/certifications/certifications';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Navbar, Hero, Education, OrganizationComponent],
+  imports: [
+    Navbar,
+    Hero,
+    Education,
+    OrganizationComponent,
+    WorkExperienceComponent,
+    ProjectsComponent,
+    CertificationsComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App { }

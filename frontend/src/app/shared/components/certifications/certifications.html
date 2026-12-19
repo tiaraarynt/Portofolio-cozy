@@ -1,0 +1,295 @@
+
+<section class="certifications-section" id="certifications">
+
+    <!-- HEADER -->
+    <div class="certifications-heading">
+
+        <div class="hanging-sign">
+            <div class="sign-nail"></div>
+
+            <div class="sign-strings">
+                <span class="sign-string left-string"></span>
+                <span class="sign-string right-string"></span>
+            </div>
+
+            <div class="sign-board">
+                <span class="sign-decoration">✦</span>
+
+                <div>
+                    <p class="sign-title">CERTIFICATIONS</p>
+                    <p class="sign-subtitle">Licenses and Achievements</p>
+                </div>
+
+                <span class="sign-decoration">✦</span>
+            </div>
+        </div>
+
+        <!-- HINT & FILTERS -->
+        <div class="certifications-controls">
+
+            <p class="certifications-hint">
+                ✳ Click badge to inspect PDF ✳
+            </p>
+
+            <div class="certification-filters">
+                <button
+                    *ngFor="let category of categories"
+                    type="button"
+                    class="filter-button"
+                    [class.active]="selectedCategory === category"
+                    (click)="setCategory(category)">
+                    {{ category }}
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LOADING -->
+    <div class="certification-status" *ngIf="loading">
+        Preparing certificates...
+    </div>
+
+    <!-- ERROR -->
+    <div class="certification-status error" *ngIf="!loading && error">
+        {{ error }}
+    </div>
+
+    <!-- EMPTY -->
+    <div
+        class="certification-status"
+        *ngIf="!loading && !error && filteredCertifications.length === 0">
+        No certificates found.
+    </div>
+
+    <!-- BADGE RACK -->
+    <div
+        class="badge-rack"
+        *ngIf="!loading && !error && filteredCertifications.length > 0">
+
+        <!-- ONE HORIZONTAL RAIL -->
+        <div class="rack-rail">
+            <span class="rail-cap left-cap"></span>
+            <span class="rail-cap right-cap"></span>
+        </div>
+
+        <!-- CERTIFICATE GRID -->
+        <div class="certification-grid">
+
+            <article
+                class="certification-card"
+                *ngFor="
+                    let cert of filteredCertifications;
+                    trackBy: trackByCertification
+                "
+                (click)="openCertification(cert)">
+
+                <!-- BADGE CLIP -->
+                <div class="badge-clip">
+                    <span class="clip-top"></span>
+                    <span class="clip-body"></span>
+                    <span class="clip-hole"></span>
+                </div>
+
+                <!-- CARD HEADER -->
+                <div
+                    class="badge-header"
+                    [style.background-color]="cert.headerColor">
+
+                    <span class="badge-type">
+                        {{ cert.badgeType }}
+                    </span>
+
+                    <span class="badge-category">
+                        {{ cert.category }}
+                    </span>
+
+                </div>
+
+                <!-- CARD CONTENT -->
+                <div class="badge-content">
+
+                    <!-- BADGE VISUAL -->
+                    <div class="badge-visual">
+
+                        <img
+                            *ngIf="cert.thumbnailUrl"
+                            [src]="getAssetUrl(cert.thumbnailUrl)"
+                            [alt]="cert.title"
+                            class="badge-thumbnail">
+
+                        <div
+                            *ngIf="!cert.thumbnailUrl"
+                            class="badge-icon-box">
+
+                            <!-- NATIONAL: SHIELD / CERTIFICATE -->
+                            <svg
+                                *ngIf="cert.category === 'National'"
+                                viewBox="0 0 64 64"
+                                class="badge-category-icon"
+                                fill="none"
+                                stroke="#3E2723"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <path d="M32 6L51 13V28C51 41 43 51 32 58C21 51 13 41 13 28V13L32 6Z"/>
+                                <path d="M23 31L29 37L41 24"/>
+                                <path d="M25 16H39"/>
+                            </svg>
+
+                            <!-- ACHIEVEMENT: TROPHY -->
+                            <svg
+                                *ngIf="cert.category === 'Achievement'"
+                                viewBox="0 0 64 64"
+                                class="badge-category-icon"
+                                fill="none"
+                                stroke="#3E2723"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <path d="M22 9H42V23C42 33 37 39 32 39C27 39 22 33 22 23V9Z"/>
+                                <path d="M22 15H12V21C12 29 17 33 25 34"/>
+                                <path d="M42 15H52V21C52 29 47 33 39 34"/>
+                                <path d="M32 39V49"/>
+                                <path d="M22 55H42"/>
+                                <path d="M25 49H39"/>
+                            </svg>
+
+                            <!-- PROFESSIONAL: DESIGN BRUSH -->
+                            <svg
+                                *ngIf="cert.category === 'Professional'"
+                                viewBox="0 0 64 64"
+                                class="badge-category-icon"
+                                fill="none"
+                                stroke="#3E2723"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <path d="M43 9L55 21L31 45L19 33L43 9Z"/>
+                                <path d="M19 33L13 39"/>
+                                <path d="M13 39C8 44 9 51 15 53C21 55 27 51 27 45"/>
+                                <path d="M31 45L37 51"/>
+                            </svg>
+
+                            <!-- LEADERSHIP: BOOK & STAR -->
+                            <svg
+                                *ngIf="cert.category === 'Leadership'"
+                                viewBox="0 0 64 64"
+                                class="badge-category-icon"
+                                fill="none"
+                                stroke="#3E2723"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <path d="M8 15C17 12 25 14 32 19V53C25 48 17 46 8 49V15Z"/>
+                                <path d="M56 15C47 12 39 14 32 19V53C39 48 47 46 56 49V15Z"/>
+                                <path d="M32 19V53"/>
+                                <path d="M18 25L20 29L24 30L20 33L19 37L16 34L12 33L15 30L15 26L18 25Z"/>
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CERTIFICATE INFORMATION -->
+                    <div class="badge-information">
+
+                        <h3 class="badge-title">
+                            {{ cert.title }}
+                        </h3>
+
+                        <p class="badge-issuer">
+                            {{ cert.issuer }}
+                        </p>
+
+                        <p class="badge-period">
+                            {{ cert.periodLabel }}
+                        </p>
+
+                    </div>
+
+                    <!-- VIEW PDF -->
+                    <button
+                        type="button"
+                        class="view-pdf-button"
+                        (click)="openCertification(cert); $event.stopPropagation()">
+                        View PDF <span>↗</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+
+    <!-- PDF MODAL -->
+    <div
+        class="certificate-modal"
+        *ngIf="selectedCertification"
+        (click)="closeModal()">
+
+        <div
+            class="certificate-modal-content"
+            (click)="$event.stopPropagation()">
+
+            <div class="modal-header">
+
+                <div class="modal-heading">
+                    <span class="modal-folder-icon">▰</span>
+
+                    <div>
+                        <h3>{{ selectedCertification.title }}</h3>
+                        <p>
+                            {{ selectedCertification.issuer }}
+                            <span *ngIf="selectedCertification.periodLabel">
+                                · {{ selectedCertification.periodLabel }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    (click)="closeModal()">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="modal-toolbar">
+                <button
+                    type="button"
+                    class="open-pdf-button"
+                    *ngIf="selectedCertification.pdfUrl"
+                    (click)="openPdfInNewTab()">
+                    Open PDF in New Tab ↗
+                </button>
+            </div>
+
+            <div class="pdf-viewer" *ngIf="safePdfUrl; else noPdf">
+
+                <iframe
+                    [src]="safePdfUrl"
+                    title="Certificate PDF">
+                </iframe>
+
+            </div>
+
+            <ng-template #noPdf>
+                <div class="pdf-placeholder">
+                    <span>✦</span>
+                    <p>PDF document is not available.</p>
+                </div>
+            </ng-template>
+
+        </div>
+    </div>
+
+</section>

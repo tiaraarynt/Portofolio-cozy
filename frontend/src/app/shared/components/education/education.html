@@ -1,13 +1,5 @@
-@if (loading) {
-<section class="education-section">
-    <p class="status-message">Preparing academic notes...</p>
-</section>
-} @else if (error) {
-<section class="education-section">
-    <p class="status-message">{{ error }}</p>
-</section>
-} @else if (education) {
-<section #educationSection class="education-section" id="education">
+
+<section #educationSection class="education-section relative z-30" id="education">
 
     <div class="pegboard-texture"></div>
 
@@ -29,210 +21,244 @@
             </span>
         </header>
 
-        <!-- TWO COLUMN LAYOUT -->
-        <div class="education-layout">
+        <!-- LOADING -->
+        @if (loading) {
+            <p class="status-message">
+                Preparing academic notes...
+            </p>
+        }
 
-            <!-- LEFT: EDUCATION CARD -->
-            <article class="education-card">
+        <!-- ERROR -->
+        @else if (error) {
+            <p class="status-message">
+                {{ error }}
+            </p>
+        }
 
-                <div class="tape tape-top"></div>
+        <!-- EDUCATION CONTENT -->
+        @else if (education) {
 
-                <div class="card-topline">
-                    <span class="card-label">MY ACADEMIC JOURNEY</span>
-                    <span class="card-star">✳</span>
-                </div>
+            <!-- TWO COLUMN LAYOUT -->
+            <div class="education-layout">
 
-                <span class="education-period">
-                    {{ education.period }}
-                </span>
+                <!-- LEFT: EDUCATION CARD -->
+                <article class="education-card">
 
-                <div class="institution-row">
+                    <div class="tape tape-top"></div>
 
-                    <div class="institution-logo">
-                        <img src="/assets/images/ipb-logo.png" alt="IPB University Logo" (error)="onLogoError($event)">
+                    <div class="card-topline">
+                        <span class="card-label">MY ACADEMIC JOURNEY</span>
+                        <span class="card-star">✳</span>
                     </div>
 
-                    <div class="institution-details">
-                        <h3>{{ education.institution }}</h3>
-                        <p>{{ education.location }}</p>
-                    </div>
-
-                </div>
-
-                <div class="card-divider"></div>
-
-                <div class="degree-info">
-                    <span class="info-label">DEGREE</span>
-
-                    <h4>
-                        Bachelor of Applied
-                        <span>Software Engineering</span>
-                        Technology
-                    </h4>
-                </div>
-
-                <div class="gpa-sticker">
-                    <span class="gpa-label">Cumulative GPA</span>
-                    <span class="gpa-value">3.50 / 4.00</span>
-                </div>
-        
-        </article>
-
-        <!-- RIGHT: ACADEMIC SCOPE -->
-        <article class="scope-paper">
-
-            <div class="binder-rings">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
-            <div class="scope-content">
-
-                <div class="scope-heading">
-                    <span class="info-label">WHAT I HAVE LEARNED</span>
-                    <h3>Academic Scope<span>.</span></h3>
-                </div>
-
-                <!-- SCOPE LIST -->
-                <div class="scope-list">
-
-                    @for (scope of education.scopes; track scope.label; let i = $index) {
-                    <div class="scope-item">
-
-                        <span class="scope-number">
-                            {{ (i + 1).toString().padStart(2, '0') }}
-                        </span>
-
-                        <div class="scope-description">
-                            <h4>{{ scope.label }}</h4>
-                            <p>{{ scope.description }}</p>
-                        </div>
-
-                    </div>
-                    }
-
-                </div>
-
-                <!-- TECHNOLOGY AREA -->
-                <div class="technology-area">
-
-                    <span class="info-label">
-                        TOOLS & TECHNOLOGIES
+                    <span class="education-period">
+                        {{ education.period }}
                     </span>
 
-                    <div class="technology-list">
+                    <div class="institution-row">
 
-                        @for (tech of coreTools; track tech) {
-                        <span class="technology-tag">
-                            {{ tech }}
-                        </span>
-                        }
-
-                        <button #toolsButton type="button" class="view-all-tools" (click)="toggleToolsPopup()"
-                            [attr.aria-expanded]="showAllTools">
-
-                            View All ↗
-
-                        </button>
-
-                    </div>
-
-                    <!-- COURSEWORK POPUP -->
-                    @if (showAllTools) {
-                    <div #toolsPopup class="coursework-popover" [ngClass]="popupDirection === 'top'
-                                ? 'popup-top'
-                                : 'popup-bottom'" (click)="$event.stopPropagation()">
-
-                        <!-- STICKY HEADER -->
-                        <div class="coursework-modal-header">
-
-                            <h3>Tech Stack and Tools</h3>
-
-                            <button type="button" class="modal-close" aria-label="Close popup"
-                                (click)="closeToolsPopup()">
-                                ✕
-                            </button>
-
+                        <div class="institution-logo">
+                            <img
+                                src="/assets/images/ipb-logo.png"
+                                alt="IPB University Logo"
+                                (error)="onLogoError($event)"
+                            >
                         </div>
 
-                        <!-- SCROLLABLE BODY -->
-                        <div class="coursework-popover-body custom-scrollbar">
-
-                            <div class="coursework-category">
-                                <span class="category-badge badge-web">
-                                    Web & Programming
-                                </span>
-
-                                <div class="coursework-tags">
-                                    @for (tool of webTools; track tool) {
-                                    <span>{{ tool }}</span>
-                                    }
-                                </div>
-                            </div>
-
-                            <div class="coursework-category">
-                                <span class="category-badge badge-database">
-                                    Database
-                                </span>
-
-                                <div class="coursework-tags">
-                                    @for (tool of databaseTools; track tool) {
-                                    <span>{{ tool }}</span>
-                                    }
-                                </div>
-                            </div>
-
-                            <div class="coursework-category">
-                                <span class="category-badge badge-design">
-                                    Design & Modeling
-                                </span>
-
-                                <div class="coursework-tags">
-                                    @for (tool of designTools; track tool) {
-                                    <span>{{ tool }}</span>
-                                    }
-                                </div>
-                            </div>
-
-                            <div class="coursework-category">
-                                <span class="category-badge badge-productivity">
-                                    Project Management & Productivity
-                                </span>
-
-                                <div class="coursework-tags">
-                                    @for (tool of productivityTools; track tool) {
-                                    <span>{{ tool }}</span>
-                                    }
-                                </div>
-                            </div>
-
+                        <div class="institution-details">
+                            <h3>{{ education.institution }}</h3>
+                            <p>{{ education.location }}</p>
                         </div>
 
                     </div>
-                    }
 
-                </div>
+                    <div class="card-divider"></div>
+
+                    <div class="degree-info">
+                        <span class="info-label">DEGREE</span>
+
+                        <h4>
+                            Bachelor of Applied
+                            <span>Software Engineering</span>
+                            Technology
+                        </h4>
+                    </div>
+
+                    <div class="gpa-sticker">
+                        <span class="gpa-label">Cumulative GPA</span>
+                        <span class="gpa-value">3.50 / 4.00</span>
+                    </div>
+
+                </article>
+
+                <!-- RIGHT: ACADEMIC SCOPE -->
+                <article class="scope-paper">
+
+                    <div class="binder-rings">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="scope-content">
+
+                        <div class="scope-heading">
+                            <span class="info-label">WHAT I HAVE LEARNED</span>
+                            <h3>Academic Scope<span>.</span></h3>
+                        </div>
+
+                        <!-- SCOPE LIST -->
+                        <div class="scope-list">
+
+                            @for (scope of education.scopes; track scope.label; let i = $index) {
+                                <div class="scope-item">
+
+                                    <span class="scope-number">
+                                        {{ (i + 1).toString().padStart(2, '0') }}
+                                    </span>
+
+                                    <div class="scope-description">
+                                        <h4>{{ scope.label }}</h4>
+                                        <p>{{ scope.description }}</p>
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- TECHNOLOGY AREA -->
+                        <div class="technology-area">
+
+                            <span class="info-label">
+                                TOOLS & TECHNOLOGIES
+                            </span>
+
+                            <div class="technology-list">
+
+                                @for (tech of coreTools; track tech) {
+                                    <span class="technology-tag">
+                                        {{ tech }}
+                                    </span>
+                                }
+
+                                <button
+                                    #toolsButton
+                                    type="button"
+                                    class="view-all-tools"
+                                    (click)="toggleToolsPopup()"
+                                    [attr.aria-expanded]="showAllTools"
+                                >
+                                    View All ↗
+                                </button>
+
+                            </div>
+
+                            <!-- COURSEWORK POPUP -->
+                            @if (showAllTools) {
+                                <div
+                                    #toolsPopup
+                                    class="coursework-popover z-[999] pointer-events-auto"
+                                    [ngClass]="popupDirection === 'top'
+                                        ? 'popup-top'
+                                        : 'popup-bottom'"
+                                    (click)="$event.stopPropagation()"
+                                >
+
+                                    <!-- STICKY HEADER -->
+                                    <div class="coursework-modal-header">
+
+                                        <h3>Tech Stack and Tools</h3>
+
+                                        <button
+                                            type="button"
+                                            class="modal-close"
+                                            aria-label="Close popup"
+                                            (click)="closeToolsPopup()"
+                                        >
+                                            ✕
+                                        </button>
+
+                                    </div>
+
+                                    <!-- SCROLLABLE BODY -->
+                                    <div class="coursework-popover-body custom-scrollbar relative z-10 pointer-events-auto">
+
+                                        <div class="coursework-category">
+                                            <span class="category-badge badge-web">
+                                                Web & Programming
+                                            </span>
+
+                                            <div class="coursework-tags">
+                                                @for (tool of webTools; track tool) {
+                                                    <span>{{ tool }}</span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="coursework-category">
+                                            <span class="category-badge badge-database">
+                                                Database
+                                            </span>
+
+                                            <div class="coursework-tags">
+                                                @for (tool of databaseTools; track tool) {
+                                                    <span>{{ tool }}</span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="coursework-category">
+                                            <span class="category-badge badge-design">
+                                                Design & Modeling
+                                            </span>
+
+                                            <div class="coursework-tags">
+                                                @for (tool of designTools; track tool) {
+                                                    <span>{{ tool }}</span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="coursework-category">
+                                            <span class="category-badge badge-productivity">
+                                                Project Management & Productivity
+                                            </span>
+
+                                            <div class="coursework-tags">
+                                                @for (tool of productivityTools; track tool) {
+                                                    <span>{{ tool }}</span>
+                                                }
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </article>
 
             </div>
 
-        </article>
+            <!-- FOOTER QUOTE -->
+            <div class="education-footer-wrapper">
+                <div class="education-footer-note">
+                    <p>A little progress every day adds up to big results.</p>
+                </div>
+            </div>
 
-    </div>
-
-    <!-- FOOTER QUOTE -->
-    <div class="education-footer-wrapper">
-        <div class="education-footer-note">
-            <p>A little progress every day adds up to big results.</p>
-        </div>
-    </div>
+        }
 
     </div>
 
 </section>
-}
