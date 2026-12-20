@@ -618,24 +618,47 @@
 
 .modal-project-links {
     display: flex;
-    flex-direction: column;
-    gap: 9px;
+    gap: 10px;
     margin-top: 15px;
 }
 
 .project-link {
     display: flex;
+    flex: 1;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 11px 14px;
+    gap: 8px;
+
+    padding: 11px 13px;
     border: 2px solid #3E2723;
     border-radius: 9px;
+
     color: #3E2723;
     font-size: 11px;
     font-weight: 900;
     text-decoration: none;
+
+    box-shadow: 3px 3px 0 #3E2723;
     transition: transform 180ms ease, box-shadow 180ms ease;
+    cursor: pointer;
+}
+
+.document-project-link,
+.live-project-link {
+    background: #E8B949;
+}
+
+.project-link.unavailable {
+    background: #FFFDF9;
+    color: #A89583;
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+a.project-link:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #3E2723;
 }
 
 .primary-project-link {
@@ -789,6 +812,33 @@
     letter-spacing: 1px;
 }
 
+
+
+.internal-project-info {
+    width: 100%;
+    padding: 13px 15px;
+    background: #FFFDF9;
+    border: 2px dashed #C8B69F;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.internal-project-info span {
+    display: block;
+    color: #8B7059;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.internal-project-info p {
+    margin: 5px 0 0;
+    color: #A89583;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
 /* =========================
    ANIMATIONS
 ========================= */
@@ -815,10 +865,52 @@
     }
 }
 
+
 /* =========================
    RESPONSIVE
 ========================= */
 
+/* IPAD / TABLET */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .project-modal-overlay {
+        align-items: center;
+        padding: 16px;
+    }
+
+    .project-modal {
+        width: 96%;
+        height: 92dvh;
+        max-height: 92dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-body {
+        flex: 1;
+        min-height: 0;
+        padding: 24px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .modal-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 22px;
+        align-items: stretch;
+    }
+
+    .modal-left,
+    .modal-right {
+        min-width: 0;
+    }
+
+    .modal-preview-frame {
+        height: 280px;
+    }
+}
+
+/* HP */
 @media (max-width: 768px) {
     .projects-section {
         padding: 75px 16px 75px;
@@ -874,29 +966,43 @@
 
     .project-modal-overlay {
         align-items: center;
-        padding: 12px;
+        padding: 10px;
+        overflow-y: auto;
     }
 
     .project-modal {
-        max-height: calc(100dvh - 24px);
+        width: 100%;
+        height: 94dvh;
+        max-height: 94dvh;
+        margin: auto 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
     }
 
     .modal-body {
-        padding: 17px;
+        flex: 1;
+        min-height: 0;
+        padding: 20px;
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
     .modal-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
+        gap: 22px;
+        align-items: stretch;
     }
 
     .modal-left,
     .modal-right {
         grid-column: 1;
+        min-width: 0;
+        width: 100%;
     }
 
     .modal-preview-frame {
-        height: 220px;
+        height: 260px;
     }
 
     .modal-project-title {
@@ -905,9 +1011,11 @@
 
     .modal-footer {
         padding: 12px 15px;
+        flex-shrink: 0;
     }
 }
 
+/* HP KECIL */
 @media (max-width: 420px) {
     .folder-label {
         padding: 9px 13px;
@@ -930,8 +1038,12 @@
         font-size: 9px;
     }
 
+    .modal-body {
+        padding: 16px;
+    }
+
     .modal-preview-frame {
-        height: 185px;
+        height: 220px;
     }
 
     .modal-nav-button {
@@ -939,6 +1051,10 @@
         font-size: 9px;
     }
 }
+
+/* =========================
+   REDUCED MOTION
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
     .project-card,
@@ -948,5 +1064,48 @@
     .modal-close {
         transition: none !important;
         animation: none !important;
+    }
+}
+
+
+/* =========================
+   FIX IPAD MODAL HEIGHT
+========================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .project-modal-overlay {
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    .project-modal {
+        width: 96%;
+        height: 850px !important;
+        max-height: 92dvh !important;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .modal-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .modal-grid {
+        align-items: stretch;
+    }
+
+    .modal-left,
+    .modal-right {
+        min-height: 100%;
+    }
+
+    .modal-footer {
+        flex-shrink: 0;
     }
 }

@@ -4,18 +4,22 @@
             bg-[#FDF6E3] px-5 py-2.5
             shadow-[3px_3px_0px_#3E2723]">
 
-    <a href="#home" class="flex shrink-0 items-center gap-2.5 no-underline">
+    <!-- LOGO -->
+    <a href="#home" (click)="closeMenu()" class="flex shrink-0 items-center gap-2.5 no-underline">
+
         <span class="flex h-8 w-8 items-center justify-center rounded-lg
                 border-2 border-[#3E2723] bg-[#E8B949]
                 text-lg font-black text-[#3E2723]
                 shadow-[2px_2px_0px_#3E2723]">
             T
         </span>
+
         <span class="hidden text-sm font-extrabold text-[#3E2723] sm:block">
             Tiara Ariyanto Putri
         </span>
     </a>
 
+    <!-- DESKTOP NAVIGATION -->
     <div class="hidden items-center gap-4 lg:flex">
         <a href="#education" class="nav-link">Education</a>
         <a href="#work-experience" class="nav-link">Experience</a>
@@ -25,9 +29,12 @@
         <a href="#contact" class="nav-link">Contact</a>
     </div>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <!-- DESKTOP ACTIONS -->
+    <div class="hidden shrink-0 items-center gap-2 lg:flex">
+
         <button type="button" (click)="toggleLanguage()" class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
-            hover:bg-[#F4E5BD]">
+                hover:bg-[#F4E5BD]">
+
             <span [class.text-[#E87A5D]]="language() === 'EN'">EN</span>
             <span class="mx-1 text-[#B9A78C]">|</span>
             <span [class.text-[#E87A5D]]="language() === 'ID'">ID</span>
@@ -41,4 +48,64 @@
             Get in Touch →
         </a>
     </div>
+
+    <!-- MOBILE & TABLET ACTIONS -->
+    <div class="flex shrink-0 items-center gap-2 lg:hidden">
+
+        <!-- LANGUAGE -->
+        <button type="button" (click)="toggleLanguage()" class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
+                hover:bg-[#F4E5BD]">
+
+            <span [class.text-[#E87A5D]]="language() === 'EN'">EN</span>
+            <span class="mx-1 text-[#B9A78C]">|</span>
+            <span [class.text-[#E87A5D]]="language() === 'ID'">ID</span>
+        </button>
+
+        <!-- HAMBURGER BUTTON -->
+        <button type="button" class="hamburger-button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()"
+            aria-label="Toggle navigation menu">
+
+            <span [class.line-one-active]="menuOpen()"></span>
+            <span [class.line-two-active]="menuOpen()"></span>
+            <span [class.line-three-active]="menuOpen()"></span>
+        </button>
+    </div>
+
+    <!-- MOBILE DROPDOWN MENU -->
+    @if (menuOpen()) {
+    <div class="mobile-menu lg:hidden">
+
+        <a href="#education" class="mobile-nav-link" (click)="closeMenu()">
+            Education
+        </a>
+
+        <a href="#work-experience" class="mobile-nav-link" (click)="closeMenu()">
+            Experience
+        </a>
+
+        <a href="#projects" class="mobile-nav-link" (click)="closeMenu()">
+            Projects
+        </a>
+
+        <a href="#certifications" class="mobile-nav-link" (click)="closeMenu()">
+            Certifications
+        </a>
+
+        <a href="#skills" class="mobile-nav-link" (click)="closeMenu()">
+            Skills
+        </a>
+
+        <a href="#contact" class="mobile-nav-link" (click)="closeMenu()">
+            Contact
+        </a>
+
+        <div class="mobile-menu-divider"></div>
+
+        <a href="#contact" (click)="closeMenu()" class="mobile-contact-button">
+            Get in Touch →
+        </a>
+
+    </div>
+    }
+
 </nav>

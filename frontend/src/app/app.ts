@@ -8,6 +8,8 @@ import { WorkExperienceComponent } from './shared/components/work-experience/wor
 import { ProjectsComponent } from './shared/components/projects/projects';
 import { CertificationsComponent } from './shared/components/certifications/certifications';
 import { SkillsComponent } from './shared/components/skills/skills';
+import { ContactComponent } from './shared/components/contact/contact';
+import { FooterComponent } from './shared/components/footer/footer';
 
 
 @Component({
@@ -21,7 +23,9 @@ import { SkillsComponent } from './shared/components/skills/skills';
     WorkExperienceComponent,
     ProjectsComponent,
     CertificationsComponent,
-    SkillsComponent
+    SkillsComponent,
+    ContactComponent,
+    FooterComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

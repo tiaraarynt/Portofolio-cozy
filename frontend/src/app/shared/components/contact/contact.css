@@ -1,0 +1,920 @@
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.contact-section {
+    position: relative;
+    width: 100%;
+    padding: 45px 24px 70px;
+    color: #3E2723;
+    background: transparent;
+    overflow: hidden;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADING PLAQUE
+========================================= */
+
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.heading-plaque {
+    position: relative;
+    display: inline-flex;
+    padding: 8px;
+    background: #C89D6C;
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+
+    clip-path: polygon(
+        0 12px,
+        12px 12px,
+        12px 0,
+        calc(100% - 12px) 0,
+        calc(100% - 12px) 12px,
+        100% 12px,
+        100% calc(100% - 12px),
+        calc(100% - 12px) calc(100% - 12px),
+        calc(100% - 12px) 100%,
+        12px 100%,
+        12px calc(100% - 12px),
+        0 calc(100% - 12px)
+    );
+
+    filter: drop-shadow(3px 4px 0 rgba(62, 39, 35, 0.2));
+}
+
+.plaque-inner {
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #F9E5C5, #F1D7AC);
+    border: none;
+    box-shadow: inset 0 0 0 1px rgba(62, 39, 35, 0.65);
+}
+
+.plaque-inner h2 {
+    margin: 0;
+    color: #3E2723;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.plaque-inner em {
+    font-weight: 500;
+}
+
+/* =========================================
+   SUBTITLE LABEL & WASHI TAPE
+========================================= */
+
+.subtitle-label {
+    position: relative;
+    display: inline-flex;
+    padding: 6px 20px;
+    background: #FFF8E8;
+    box-shadow: 2px 3px 0 rgba(62, 39, 35, 0.12);
+    transform: rotate(-1deg);
+}
+
+.subtitle-label::before,
+.subtitle-label::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 11px;
+    background: rgba(232, 185, 73, 0.7);
+    border: 1px solid rgba(184, 134, 11, 0.2);
+}
+
+.subtitle-label::before {
+    top: -5px;
+    left: 10px;
+    transform: rotate(-35deg);
+}
+
+.subtitle-label::after {
+    right: -9px;
+    bottom: -4px;
+    transform: rotate(-35deg);
+}
+
+.subtitle-label span {
+    position: relative;
+    z-index: 1;
+    color: #6D5140;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   ROLODEX SCENE
+========================================= */
+
+.rolodex-scene {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 35px 32px 48px;
+}
+
+/* =========================================
+   HORIZONTAL WOODEN AXLE
+========================================= */
+
+.rolodex-axle {
+    position: absolute;
+    z-index: 1;
+    top: 43%;
+    left: 10px;
+    right: 10px;
+    height: 25px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(62, 39, 35, 0.15) 0,
+            rgba(62, 39, 35, 0.15) 2px,
+            transparent 2px,
+            transparent 12px
+        ),
+        linear-gradient(
+            180deg,
+            #E3BD8C,
+            #B78658 48%,
+            #D5A876
+        );
+
+    border: 2px solid #3E2723;
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 3px rgba(255, 255, 255, 0.3),
+        0 3px 0 rgba(62, 39, 35, 0.2);
+}
+
+/* =========================================
+   WOODEN SIDE SUPPORTS
+========================================= */
+
+.wood-support {
+    position: absolute;
+    z-index: 2;
+    top: 25%;
+    bottom: 8px;
+    width: 22px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(62, 39, 35, 0.14) 0,
+            rgba(62, 39, 35, 0.14) 2px,
+            transparent 2px,
+            transparent 7px
+        ),
+        linear-gradient(
+            90deg,
+            #9C704F,
+            #DDB782 45%,
+            #A67B5B
+        );
+
+    border: 2px solid #3E2723;
+    border-radius: 5px;
+    box-shadow: inset 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.support-left {
+    left: 0;
+    transform: none;
+}
+
+.support-right {
+    right: 0;
+    transform: none;
+}
+
+/* =========================================
+   CARDS LAYOUT
+========================================= */
+
+.rolodex-cards {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    align-items: stretch;
+
+    overflow: visible;
+}
+
+.rolodex-scene {
+    overflow: visible;
+}
+
+/* =========================================
+   CARD BASE
+========================================= */
+
+.contact-card {
+    --card-color: #FFFFFF;
+    --stack-one: #D5D5D5;
+    --stack-two: #C7C7C7;
+    --stack-three: #B8B8B8;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 245px;
+
+    overflow: visible;
+
+    background-color: var(--card-color);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(62, 39, 35, 0.08) 28px
+    );
+
+    border: 2.5px solid #3E2723;
+    border-radius: 13px 13px 9px 9px;
+    box-shadow: 2px 4px 0 rgba(62, 39, 35, 0.12);
+
+    transition: transform 0.25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================================
+   PASTEL COLORS - DIPERTAHANKAN
+========================================= */
+
+.linkedin-card {
+    --card-color: #CBE9FF;
+    --stack-one: #B6D9F2;
+    --stack-two: #A6CDE9;
+    --stack-three: #94BEDD;
+
+    background-color: #CBE9FF;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(62, 39, 35, 0.08) 28px
+    );
+}
+
+.instagram-card {
+    --card-color: #FFF099;
+    --stack-one: #EADB7D;
+    --stack-two: #DCCF6D;
+    --stack-three: #CFC05E;
+
+    background-color: #FFF099;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(62, 39, 35, 0.08) 28px
+    );
+}
+
+.whatsapp-card {
+    --card-color: #B8F2D0;
+    --stack-one: #A2DDBA;
+    --stack-two: #91CDAA;
+    --stack-three: #7FBF99;
+
+    background-color: #B8F2D0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(62, 39, 35, 0.08) 28px
+    );
+}
+
+.email-card {
+    --card-color: #FDE0DC;
+    --stack-one: #EBC9C4;
+    --stack-two: #DDB8B3;
+    --stack-three: #CFA8A3;
+
+    background-color: #FDE0DC;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 27px,
+        rgba(62, 39, 35, 0.08) 28px
+    );
+}
+
+/* =========================================
+   THREE STACK LAYERS AT BOTTOM
+========================================= */
+
+.card-stack {
+    position: absolute;
+    z-index: -1;
+    left: 3px;
+    right: 3px;
+    bottom: -15px;
+    height: 19px;
+
+    background: var(--stack-one);
+    border: 2px solid #3E2723;
+    border-radius: 0 0 8px 8px;
+
+    box-shadow:
+        0 5px 0 var(--stack-two),
+        0 5px 0 2px #3E2723,
+        0 10px 0 var(--stack-three),
+        0 10px 0 2px #3E2723;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   INDEX FOLDER TAB
+========================================= */
+
+.index-tab {
+    position: absolute;
+    z-index: 3;
+    top: -15px;
+    left: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    height: 22px;
+    padding: 0 13px 0 8px;
+
+    background: var(--card-color);
+    color: #3E2723;
+
+    border: 2px solid #3E2723;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.index-tab span:first-child {
+    font-size: 8px;
+}
+
+.index-tab i {
+    width: 3px;
+    height: 3px;
+    background: #3E2723;
+    border-radius: 50%;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.card-inner {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 25px 12px 72px;
+    text-align: left;
+}
+
+.card-top {
+    position: absolute;
+    top: 27px;
+    left: 11px;
+    right: 11px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-category {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: rgba(62, 39, 35, 0.75);
+}
+
+.card-number {
+    font-size: 14px;
+    color: rgba(62, 39, 35, 0.55);
+}
+
+.card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 37px;
+    height: 37px;
+    margin: 0 0 7px;
+
+    color: #3E2723;
+    background: rgba(255, 255, 255, 0.32);
+
+    border: 1.8px solid #3E2723;
+    border-radius: 9px;
+}
+
+.card-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.card-inner h3 {
+    margin: 0 0 3px;
+    color: #3E2723;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.card-description {
+    min-height: 16px;
+    margin: 0 0 4px;
+    color: #6D5140;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.card-handle {
+    width: 100%;
+    margin: 0 0 10px;
+    color: #5C4032;
+    font-size: 9px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.email-address {
+    font-size: 8px;
+}
+
+/* =========================================
+   ACTION BUTTON - WHITE PILL
+========================================= */
+
+.card-action {
+    position: relative;
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-height: 27px;
+    margin-top: auto;
+    padding: 5px 11px;
+
+    color: #3E2723;
+    background: #FFFDF9;
+    border: 2px solid #3E2723;
+    border-radius: 999px;
+
+    font-size: 8px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: transform 0.2s ease;
+}
+
+.card-action:hover {
+    color: #3E2723;
+    background: #FFFDF9;
+    transform: translateY(-2px);
+}
+
+.card-action span {
+    font-size: 11px;
+}
+
+/* =========================================
+   EMAIL ACTIONS
+========================================= */
+
+.email-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+}
+
+.email-actions .card-action {
+    margin-top: 0;
+}
+
+.copy-button {
+    min-height: 25px;
+    padding: 4px 9px;
+
+    color: #3E2723;
+    background: #FFFDF9;
+    border: 2px solid #3E2723;
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 8px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* =========================================
+   METAL RINGS
+========================================= */
+
+.card-rings {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: -30px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-end;
+
+    padding: 0 24px;
+    pointer-events: none;
+}
+
+.card-rings span {
+    position: relative;
+    display: block;
+
+    width: 10px;
+    height: 48px;
+
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        #9E8265,
+        #E4D1B8 40%,
+        #B89A7A 75%,
+        #8F765F
+    );
+
+    border: 2px solid #3E2723;
+    border-radius: 7px 7px 4px 4px;
+
+    box-shadow: inset 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Lubang hitam diturunkan sedikit ke area dalam kartu */
+.card-rings span::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+
+    width: 18px;
+    height: 18px;
+
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        #30251F 42%,
+        #8F765F 48%,
+        #D8C2A5 62%,
+        #5D4037 75%
+    );
+
+    border: 2px solid #3E2723;
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 0 2px #A78B6D,
+        inset 0 0 4px rgba(0, 0, 0, 0.8),
+        0 0 0 1px #5D4037;
+}
+
+/* =========================================
+   WOODEN BASE
+========================================= */
+
+.rolodex-base {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 45px;
+
+    background: linear-gradient(
+        180deg,
+        #DDB782 0%,
+        #C89D6C 38%,
+        #A67B5B 100%
+    );
+
+    border: 2.5px solid #3E2723;
+    border-radius: 8px 8px 6px 6px;
+
+    box-shadow:
+        inset 0 5px rgba(255, 255, 255, 0.25),
+        inset 0 -7px rgba(62, 39, 35, 0.15),
+        0 5px 0 #805C40;
+}
+
+.base-top {
+    position: absolute;
+    top: -8px;
+    left: 7px;
+    right: 7px;
+    height: 13px;
+
+    background: linear-gradient(180deg, #E8C99B, #C89D6C);
+    border: 2px solid #3E2723;
+    border-radius: 6px 6px 3px 3px;
+}
+
+.base-front {
+    position: absolute;
+    inset: 8px 0 0;
+    overflow: hidden;
+    border-radius: 0 0 5px 5px;
+}
+
+.wood-grain {
+    position: absolute;
+    height: 2px;
+    background: rgba(62, 39, 35, 0.14);
+    border-radius: 50%;
+}
+
+.grain-one {
+    top: 13px;
+    left: 12%;
+    width: 32%;
+}
+
+.grain-two {
+    top: 25px;
+    right: 10%;
+    width: 38%;
+}
+
+/* =========================================
+   ROTARY KNOBS
+========================================= */
+
+.rotary-knob {
+    position: absolute;
+    z-index: 6;
+    top: 45%;
+
+    width: 34px;
+    height: 68px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(62, 39, 35, 0.28) 0,
+            rgba(62, 39, 35, 0.28) 2px,
+            transparent 2px,
+            transparent 6px
+        ),
+        linear-gradient(
+            90deg,
+            #805638,
+            #C89D6C 25%,
+            #E0B783 48%,
+            #B78658 75%,
+            #805638
+        );
+
+    border: 2.5px solid #3E2723;
+    border-radius: 45% / 18%;
+
+    box-shadow:
+        inset 4px 0 rgba(255, 255, 255, 0.18),
+        inset -5px 0 rgba(62, 39, 35, 0.22),
+        3px 4px 0 rgba(62, 39, 35, 0.2);
+
+    transform: translateY(-50%);
+}
+
+.rotary-knob span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 15px;
+    height: 15px;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #E6C397,
+        #A77A50 65%,
+        #805638
+    );
+
+    border: 2px solid #3E2723;
+    border-radius: 50%;
+}
+
+.knob-left {
+    left: -23px;
+}
+
+.knob-right {
+    right: -23px;
+}
+
+.rolodex-shadow {
+    position: absolute;
+    z-index: 0;
+    left: 7%;
+    right: 7%;
+    bottom: -12px;
+    height: 18px;
+
+    background: rgba(62, 39, 35, 0.17);
+    filter: blur(10px);
+    border-radius: 50%;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+    .rolodex-scene {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .rolodex-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 18px;
+    }
+
+    .contact-card {
+        min-height: 260px;
+    }
+
+    .rolodex-base {
+        height: 48px;
+    }
+
+    .rolodex-axle {
+        top: 44%;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+    .contact-section {
+        padding: 40px 15px 65px;
+    }
+
+    .contact-header {
+        margin-bottom: 38px;
+    }
+
+    .plaque-inner {
+        padding: 10px 14px;
+    }
+
+    .plaque-inner h2 {
+        font-size: 21px;
+    }
+
+    .subtitle-label span {
+        font-size: 10px;
+    }
+
+    .rolodex-scene {
+        padding: 25px 25px 45px;
+    }
+
+    .rolodex-cards {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .contact-card {
+        width: 100%;
+        max-width: 320px;
+        min-height: 250px;
+        margin: 0 auto;
+    }
+
+    .card-inner {
+        padding: 55px 16px 72px;
+    }
+
+    .card-top {
+        top: 27px;
+    }
+
+    .card-inner h3 {
+        font-size: 19px;
+    }
+
+    .card-description {
+        font-size: 10px;
+    }
+
+    .wood-support {
+        width: 17px;
+        top: 20%;
+    }
+
+    .support-left {
+        left: 0;
+    }
+
+    .support-right {
+        right: 0;
+    }
+
+    .rolodex-axle {
+        top: 45%;
+        left: 8px;
+        right: 8px;
+    }
+
+    .rotary-knob {
+        width: 25px;
+        height: 55px;
+    }
+
+    .knob-left {
+        left: -20px;
+    }
+
+    .knob-right {
+        right: -20px;
+    }
+
+    .rolodex-base {
+        height: 42px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-card,
+    .card-action {
+        transition: none;
+    }
+
+    .contact-card:hover,
+    .card-action:hover {
+        transform: none;
+    }
+}
