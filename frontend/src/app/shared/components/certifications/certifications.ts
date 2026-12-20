@@ -7,6 +7,9 @@ import {
     inject
 } from '@angular/core';
 
+import * as pdfjsLib from 'pdfjs-dist';
+import { GlobalWorkerOptions } from 'pdfjs-dist';
+
 import { CommonModule } from '@angular/common';
 
 import {
@@ -16,6 +19,9 @@ import {
 
 import { Certification } from './certifications.model';
 import { CertificationsService } from './certifications.service';
+
+// PDF.js Worker
+GlobalWorkerOptions.workerSrc = '/assets/pdf.worker.min.mjs';
 
 @Component({
     selector: 'app-certifications',
@@ -35,7 +41,6 @@ export class CertificationsComponent implements OnInit, OnDestroy {
     loading = true;
     error = '';
 
-    // Default filter menampilkan semua sertifikat
     selectedCategory = 'All';
 
     categories = [
@@ -49,6 +54,16 @@ export class CertificationsComponent implements OnInit, OnDestroy {
     selectedCertification: Certification | null = null;
     safePdfUrl: SafeResourceUrl | null = null;
 
+    // PDF Preview
+    pdfPreviews: Record<number, string> = {};
+
+    // Thumbnail Error
+    private failedThumbnailIds = new Set<number>();
+
+    // =========================
+    // INIT
+    // =========================
+
     ngOnInit(): void {
         this.loadCertifications();
     }
@@ -58,6 +73,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
     // =========================
 
     loadCertifications(): void {
+
         this.loading = true;
         this.error = '';
 
@@ -65,21 +81,36 @@ export class CertificationsComponent implements OnInit, OnDestroy {
 
             next: (data) => {
 
-                // Simpan seluruh data dari API
                 this.certifications = data ?? [];
-
-                // Tampilkan semua sertifikat saat pertama kali load
                 this.selectedCategory = 'All';
+
+                this.failedThumbnailIds.clear();
+                this.pdfPreviews = {};
 
                 this.loading = false;
 
-                // Perbarui tampilan setelah API berhasil
                 this.cdr.detectChanges();
 
                 console.log(
                     'Certifications loaded:',
-                    this.filteredCertifications
+                    this.certifications
                 );
+
+                // Generate preview setiap PDF
+                this.certifications.forEach(cert => {
+
+                    if (cert.pdfUrl) {
+                        this.generatePdfPreview(cert);
+                    } else {
+                        console.warn(
+                            'PDF URL is empty:',
+                            cert.title,
+                            cert
+                        );
+                    }
+
+                });
+
             },
 
             error: (err) => {
@@ -90,13 +121,104 @@ export class CertificationsComponent implements OnInit, OnDestroy {
                 );
 
                 this.certifications = [];
-                this.error = 'Unable to load certifications. Please try again.';
+
+                this.error =
+                    'Unable to load certifications. Please try again.';
+
                 this.loading = false;
 
                 this.cdr.detectChanges();
+
             }
 
         });
+    }
+
+    // =========================
+    // GENERATE PDF PREVIEW
+    // =========================
+
+    async generatePdfPreview(cert: Certification): Promise<void> {
+
+        if (!cert.pdfUrl || this.pdfPreviews[cert.id]) {
+            return;
+        }
+
+        try {
+
+            // Convert PDF path
+            const pdfUrl: string = this.getAssetUrl(cert.pdfUrl);
+
+            console.log('PDF URL:', pdfUrl);
+
+            // Load PDF
+            const loadingTask = pdfjsLib.getDocument({
+                url: pdfUrl
+            });
+
+            console.log('PDF loading started:', cert.title);
+
+            const pdf = await loadingTask.promise;
+
+            console.log(
+                'PDF loaded successfully:',
+                cert.title,
+                'Pages:',
+                pdf.numPages
+            );
+
+            // Get first page
+            const page = await pdf.getPage(1);
+
+            const viewport = page.getViewport({
+                scale: 1.5
+            });
+
+            // Create canvas
+            const canvas = document.createElement('canvas');
+
+            const context = canvas.getContext('2d');
+
+            if (!context) {
+                throw new Error('Canvas context is unavailable');
+            }
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            // Render PDF page
+            const renderTask = page.render({
+                canvas: canvas,
+                canvasContext: context,
+                viewport: viewport
+            });
+
+            await renderTask.promise;
+
+            // Convert canvas to image
+            this.pdfPreviews[cert.id] =
+                canvas.toDataURL('image/jpeg', 0.85);
+
+            console.log(
+                'PDF preview generated successfully:',
+                cert.title
+            );
+
+            this.cdr.detectChanges();
+
+        } catch (error) {
+
+            console.error(
+                'Failed to generate PDF preview:',
+                cert.title,
+                error
+            );
+
+            this.failedThumbnailIds.add(cert.id);
+
+            this.cdr.detectChanges();
+
+        }
     }
 
     // =========================
@@ -112,6 +234,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
         return this.certifications.filter(
             cert => cert.category === this.selectedCategory
         );
+
     }
 
     setCategory(category: string): void {
@@ -122,20 +245,141 @@ export class CertificationsComponent implements OnInit, OnDestroy {
     // ASSET URL
     // =========================
 
-    getAssetUrl(path: string | null): string {
+    getAssetUrl(path: string | null | undefined): string {
 
-        if (!path) return '';
-
-        if (
-            path.startsWith('http://') ||
-            path.startsWith('https://')
-        ) {
-            return path;
+        if (!path) {
+            return '';
         }
 
-        return path.startsWith('/')
-            ? path
-            : `/${path}`;
+        const value = path.trim();
+
+        if (!value) {
+            return '';
+        }
+
+        if (
+            value.startsWith('http://') ||
+            value.startsWith('https://')
+        ) {
+            return value;
+        }
+
+        return value.startsWith('/')
+            ? value
+            : `/${value}`;
+    }
+
+    // =========================
+    // THUMBNAIL URL
+    // =========================
+
+    getThumbnailUrl(cert: Certification): string {
+
+        // 1. PDF preview
+        if (this.pdfPreviews[cert.id]) {
+            return this.pdfPreviews[cert.id];
+        }
+
+        const thumbnail = cert.thumbnailUrl?.trim();
+
+        // 2. Thumbnail URL
+        if (thumbnail) {
+
+            const driveId = this.extractGoogleDriveId(thumbnail);
+
+            if (driveId) {
+                return this.getGoogleDriveThumbnailUrl(driveId);
+            }
+
+            if (!this.isPdfUrl(thumbnail)) {
+                return this.getAssetUrl(thumbnail);
+            }
+
+        }
+
+        // 3. Google Drive PDF thumbnail
+        if (cert.pdfUrl) {
+
+            const pdfDriveId = this.extractGoogleDriveId(
+                cert.pdfUrl
+            );
+
+            if (pdfDriveId) {
+                return this.getGoogleDriveThumbnailUrl(pdfDriveId);
+            }
+
+        }
+
+        return '';
+    }
+
+    // =========================
+    // GOOGLE DRIVE
+    // =========================
+
+    private extractGoogleDriveId(url: string): string | null {
+
+        if (!url) {
+            return null;
+        }
+
+        const patterns = [
+            /drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/,
+            /drive\.google\.com\/drive\/folders\/([a-zA-Z0-9_-]+)/,
+            /[?&]id=([a-zA-Z0-9_-]+)/
+        ];
+
+        for (const pattern of patterns) {
+
+            const match = url.match(pattern);
+
+            if (match?.[1]) {
+                return match[1];
+            }
+
+        }
+
+        return null;
+    }
+
+    private getGoogleDriveThumbnailUrl(fileId: string): string {
+
+        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+
+    }
+
+    // =========================
+    // CHECK PDF URL
+    // =========================
+
+    private isPdfUrl(url: string): boolean {
+
+        return /\.pdf($|[?#])/i.test(url);
+
+    }
+
+    // =========================
+    // IMAGE ERROR HANDLER
+    // =========================
+
+    hasThumbnailFailed(cert: Certification): boolean {
+
+        return this.failedThumbnailIds.has(cert.id);
+
+    }
+
+    onThumbnailError(cert: Certification): void {
+
+        console.error(
+            'Thumbnail failed to load:',
+            cert.title,
+            this.getThumbnailUrl(cert)
+        );
+
+        this.failedThumbnailIds.add(cert.id);
+
+        this.cdr.detectChanges();
+
     }
 
     // =========================
@@ -162,6 +406,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
         }
 
         document.body.style.overflow = 'hidden';
+
     }
 
     closeModal(): void {
@@ -170,6 +415,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
         this.safePdfUrl = null;
 
         document.body.style.overflow = '';
+
     }
 
     openPdfInNewTab(): void {
@@ -187,6 +433,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
             '_blank',
             'noopener,noreferrer'
         );
+
     }
 
     // =========================
@@ -203,6 +450,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
         };
 
         return icons[category] ?? '✦';
+
     }
 
     // =========================
@@ -215,6 +463,7 @@ export class CertificationsComponent implements OnInit, OnDestroy {
     ): number {
 
         return certification.id;
+
     }
 
     // =========================
@@ -227,5 +476,10 @@ export class CertificationsComponent implements OnInit, OnDestroy {
 
         this.selectedCertification = null;
         this.safePdfUrl = null;
+
+        this.failedThumbnailIds.clear();
+        this.pdfPreviews = {};
+
     }
+
 }

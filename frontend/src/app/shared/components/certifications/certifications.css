@@ -1,6 +1,7 @@
 
 :host {
     display: block;
+    width: 100%;
     color: #3E2723;
 }
 
@@ -16,6 +17,10 @@
     background: transparent;
 }
 
+/* =========================
+   SECTION HEADING
+========================= */
+
 .certifications-heading,
 .badge-rack {
     width: 100%;
@@ -24,18 +29,20 @@
     margin-left: auto;
 }
 
-/* =========================
-   HEADER
-========================= */
-
 .certifications-heading {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 30px;
-    margin-bottom: 25px;
+    margin-bottom: 55px;
     padding-top: 25px;
 }
+
+
+
+/* =========================
+   HANGING SIGN
+========================= */
 
 .hanging-sign {
     position: relative;
@@ -43,8 +50,6 @@
     padding-top: 43px;
     margin-left: 35px;
 }
-
-/* NAIL */
 
 .sign-nail {
     position: absolute;
@@ -59,8 +64,6 @@
     transform: translateX(-50%);
     box-shadow: 1px 2px 0 rgba(62, 39, 35, 0.3);
 }
-
-/* STRINGS */
 
 .sign-strings {
     position: absolute;
@@ -158,9 +161,7 @@
     font-weight: 800;
 }
 
-/* =========================
-   FILTERS
-========================= */
+/* FILTERS */
 
 .certification-filters {
     display: flex;
@@ -232,7 +233,7 @@
 }
 
 /* =========================
-   BADGE RACK
+   POLAROID RACK
 ========================= */
 
 .badge-rack {
@@ -240,7 +241,7 @@
     padding-top: 23px;
 }
 
-/* ONE HORIZONTAL RAIL */
+/* HORIZONTAL WIRE */
 
 .rack-rail {
     position: absolute;
@@ -279,6 +280,8 @@
 ========================= */
 
 .certification-grid {
+    position: relative;
+    z-index: 2;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
@@ -286,225 +289,284 @@
     max-width: 1152px;
     margin: 0 auto;
     padding: 0 10px;
+    overflow: visible;
 }
 
 /* =========================
-   BADGE CARD
+   POLAROID CARD
 ========================= */
 
 .certification-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
     min-width: 0;
-    min-height: 300px;
-    border: 2px solid #3E2723;
-    border-radius: 13px;
-    background: #FDF6E3;
-    box-shadow: 4px 4px 0 #3E2723;
+    padding-top: 0;
     overflow: visible;
     cursor: pointer;
     transform-origin: top center;
-    transition:
-        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 250ms ease;
+    transition: transform 220ms ease;
 }
 
 .certification-card:hover {
-    z-index: 3;
-    transform: rotate(1deg) translateY(3px);
-    box-shadow: 6px 7px 0 #3E2723;
-}
-
-.certification-card:nth-child(even):hover {
-    transform: rotate(-1deg) translateY(3px);
+    z-index: 5;
+    transform: translateY(-6px) rotate(-1deg);
 }
 
 /* =========================
-   BADGE CLIP
+   WOODEN CLOTHESPIN
 ========================= */
 
-.badge-clip {
+.wooden-peg {
     position: absolute;
-    top: -12px;
+    top: -43px;
     left: 50%;
     z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 30px;
-    height: 27px;
+    width: 25px;
+    height: 62px;
+    background: linear-gradient(
+        90deg,
+        #9E7852 0%,
+        #D5AD76 45%,
+        #A77C50 100%
+    );
+    border: 2px solid #3E2723;
+    border-radius: 5px 5px 3px 3px;
     transform: translateX(-50%);
+    box-shadow: 2px 2px 0 rgba(62, 39, 35, 0.25);
     pointer-events: none;
 }
 
-.clip-top {
-    width: 2px;
-    height: 5px;
-    background: #806B50;
-}
-
-.clip-body {
-    position: relative;
-    width: 22px;
-    height: 17px;
-    border: 2px solid #3E2723;
-    border-radius: 5px 5px 3px 3px;
-    background: linear-gradient(90deg, #A8A29E, #F5F5F4, #A8A29E);
-    box-shadow: 1px 2px 0 rgba(62, 39, 35, 0.3);
-}
-
-.clip-body::after {
-    content: "";
+.peg-hole {
     position: absolute;
-    top: 3px;
-    left: 6px;
-    width: 6px;
+    top: 7px;
+    left: 50%;
+    width: 5px;
     height: 5px;
-    border: 1px solid #806B50;
-    border-radius: 2px;
-}
-
-.clip-hole {
-    width: 9px;
-    height: 5px;
-    margin-top: -1px;
-    border: 1.5px solid #3E2723;
-    border-radius: 0 0 5px 5px;
-    background: #FDF6E3;
-}
-
-/* =========================
-   BADGE HEADER STRIP
-========================= */
-
-.badge-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 75px;
-    padding: 24px 10px 12px;
-    border-bottom: 2px solid #3E2723;
-    border-radius: 11px 11px 0 0;
-    text-align: center;
-}
-
-.badge-type {
-    color: #3E2723;
-    font-size: 9px;
-    font-weight: 1000;
-    letter-spacing: 1px;
-}
-
-.badge-category {
-    padding: 3px 9px;
+    background: #6D5140;
     border: 1px solid #3E2723;
-    border-radius: 20px;
-    background: #FDF6E3;
-    color: #3E2723;
-    font-size: 9px;
-    font-weight: 900;
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+.peg-split {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    height: 18px;
+    background: #6D5140;
+    transform: translateX(-50%);
 }
 
 /* =========================
-   BADGE CONTENT
+   POLAROID FRAME
 ========================= */
 
-.badge-content {
+.polaroid-frame {
+    position: relative;
+    background: #FDF6E3;
+    border: 2.5px solid #3E2723;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #3E2723;
+    transition: box-shadow 180ms ease;
     display: flex;
-    flex: 1;
     flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    padding: 16px 13px;
-    text-align: center;
+    height: 100%;
+    min-height: 365px;
+    padding: 13px;
 }
 
-/* VISUAL */
-
-.badge-visual {
+.badge-information {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
     width: 100%;
-    margin: 0;
+    gap: 7px;
+    padding: 14px 2px 12px;
 }
 
-.badge-thumbnail,
-.badge-icon-box {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 66px;
-    height: 66px;
-    padding: 8px;
-    border: 1.5px dashed #A88D6C;
+
+.certification-card:hover .polaroid-frame {
+    box-shadow: 6px 7px 0 #3E2723;
+}
+
+/* =========================
+   PHOTO PREVIEW
+========================= */
+
+.polaroid-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 2px solid #3E2723;
     border-radius: 12px;
-    background: #F8EEDB;
+    background: #FDF6E3;
 }
 
 .badge-thumbnail {
-    object-fit: contain;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
+.certification-card:hover .badge-thumbnail {
+    transform: scale(1.04);
+}
+
+.photo-label {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 5px 9px;
+    color: #3E2723;
+    background: rgba(253, 246, 227, 0.94);
+    border: 1.5px solid #3E2723;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+}
+
+/* =========================
+   FALLBACK PREVIEW
+========================= */
+
 .badge-icon-box {
+    display: flex;
+    width: 100%;
+    height: 100%;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #FDF6E3;
+    color: #3E2723;
 }
 
 .badge-category-icon {
-    display: block;
-    width: 54px;
-    height: 54px;
-    fill: none;
-    stroke: #3E2723;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: 48px;
+    height: 48px;
 }
 
-/* Hide old icon and caption styles */
-.badge-icon,
-.badge-icon-caption {
-    display: none;
+.badge-icon-box span {
+    color: #5D483B;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
-/* INFORMATION */
+.badge-icon-box small {
+    color: #9A806A;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================
+   CERTIFICATE INFORMATION
+========================= */
 
 .badge-information {
-    width: 100%;
-    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
+    width: 100%;
+    gap: 7px;
+    padding: 14px 2px 12px;
 }
 
 .badge-title {
-    margin: 0 0 2px;
+    width: 100%;
+    margin: 0;
+
     color: #3E2723;
-    font-family: "Playfair Display", serif;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 900;
     line-height: 1.35;
+
+    text-align: left;
     overflow-wrap: break-word;
 }
 
-.badge-issuer {
-    margin: 0;
-    color: #765E4E;
-    font-size: 10px;
-    font-weight: 700;
+
+.badge-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.badge-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    width: 100%;
+    color: #927B69;
+    font-size: 11px;
+    font-weight: 600;
     line-height: 1.4;
+}
+
+.badge-issuer,
+.badge-period {
+    margin: 0;
+}
+
+.meta-separator {
+    color: #B69B83;
+    font-weight: 900;
+}
+
+.badge-category {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 5;
+
+    padding: 4px 10px;
+    border: 2px solid #3E2723;
+    border-radius: 999px;
+
+    color: #3E2723;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 #3E2723;
+}
+
+.badge-category.national {
+    background: #CBE9FF;
+}
+
+.badge-category.achievement {
+    background: #FFF099;
+}
+
+.badge-category.professional {
+    background: #FDE0DC;
+}
+
+.badge-category.leadership {
+    background: #B8F2D0;
+}
+
+.badge-issuer {
+    margin: 0 0 5px;
+    color: #806B59;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
 }
 
 .badge-period {
     margin: 0;
-    color: #9B8066;
-    font-size: 9px;
-    font-weight: 800;
-    line-height: 1.4;
+    color: #A18B76;
+    font-size: 10px;
+    font-weight: 600;
 }
 
 /* =========================
@@ -512,27 +574,41 @@
 ========================= */
 
 .view-pdf-button {
+    display: flex;
     width: 100%;
+    min-height: 39px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
     margin-top: auto;
-    padding: 8px 12px;
+    padding: 9px 12px;
+    color: #3E2723;
+    background: #FFFFFF;
     border: 2px solid #3E2723;
     border-radius: 8px;
-    background: #FFFFFF;
     box-shadow: 2px 2px 0 #3E2723;
-    color: #3E2723;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
-    transition:
-        background 180ms ease,
-        transform 180ms ease,
-        box-shadow 180ms ease;
+    transition: all 160ms ease;
+    /* transform: translateY(-75px); */
 }
 
 .view-pdf-button:hover {
-    background: #FEF08A;
+    background: #FFF099;
     transform: translate(1px, 1px);
     box-shadow: 1px 1px 0 #3E2723;
+}
+
+.view-pdf-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.pdf-arrow {
+    font-size: 14px;
+    font-weight: 900;
 }
 
 /* =========================
@@ -557,9 +633,11 @@
     flex-direction: column;
     width: 100%;
     max-width: 896px;
-    max-height: calc(100dvh - 48px);
+    max-height: 90vh;
+    max-height: 90dvh;
     padding: 20px;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     border: 2px solid #3E2723;
     border-radius: 18px;
     background: #FDF6E3;
@@ -608,7 +686,7 @@
     line-height: 1.5;
 }
 
-/* CLOSE */
+/* CLOSE BUTTON */
 
 .modal-close {
     display: flex;
@@ -636,6 +714,7 @@
 .modal-toolbar {
     display: flex;
     justify-content: flex-end;
+    width: 100%;
     padding: 12px 0;
 }
 
@@ -657,7 +736,7 @@
     box-shadow: 0 0 0 #3E2723;
 }
 
-/* PDF VIEWER */
+/* DESKTOP PDF VIEWER */
 
 .pdf-viewer {
     min-height: 0;
@@ -665,15 +744,54 @@
     overflow: hidden;
 }
 
-.pdf-viewer iframe {
+.pdf-desktop {
     display: block;
     width: 100%;
-    height: 70vh;
-    max-height: 650px;
+    height: 60vh;
+    min-height: 400px;
+    flex: 1;
+}
+
+.pdf-desktop iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
     border: 2px solid #3E2723;
     border-radius: 12px;
-    background: #FFFFFF;
+    background: #FDF6E3;
 }
+
+/* MOBILE & TABLET PREVIEW */
+
+.pdf-mobile {
+    display: none;
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #3E2723;
+    border-radius: 12px;
+    background: #FDF6E3;
+    text-align: center;
+}
+
+.pdf-mobile img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.pdf-mobile p {
+    margin: 12px 0 0;
+    color: #806B50;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PDF PLACEHOLDER */
 
 .pdf-placeholder {
     display: flex;
@@ -681,8 +799,6 @@
     align-items: center;
     justify-content: center;
     min-height: 350px;
-    height: 70vh;
-    max-height: 650px;
     padding: 20px;
     border: 2px dashed #A88D6C;
     border-radius: 12px;
@@ -700,6 +816,84 @@
     color: #806B50;
     font-size: 12px;
 }
+
+/* =========================
+   TABLET & MOBILE MODAL
+========================= */
+
+@media (max-width: 1023px) {
+
+    .certificate-modal {
+        padding: 16px;
+    }
+
+    .certificate-modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: 90vh;
+        max-height: 90dvh;
+        padding: 16px;
+        overflow-y: auto;
+    }
+
+    .pdf-desktop {
+        display: none;
+    }
+
+    .pdf-mobile {
+        display: block;
+    }
+
+    .modal-toolbar {
+        justify-content: center;
+    }
+
+    .open-pdf-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 520px) {
+
+    .certificate-modal {
+        padding: 10px;
+    }
+
+    .certificate-modal-content {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .modal-header {
+        gap: 10px;
+    }
+
+    .modal-heading {
+        gap: 8px;
+    }
+
+    .modal-heading h3 {
+        font-size: 17px;
+    }
+
+    .modal-heading p {
+        font-size: 10px;
+    }
+
+    .pdf-mobile {
+        padding: 8px;
+    }
+
+    .pdf-mobile img {
+        max-height: 65vh;
+    }
+}
+
 
 /* =========================
    ANIMATIONS
@@ -740,10 +934,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         max-width: 760px;
         gap: 28px;
-    }
-
-    .certification-card {
-        min-height: 290px;
     }
 }
 
@@ -786,6 +976,8 @@
         padding: 0 5px;
     }
 
+    /* OLD PDF MODAL RESPONSIVE */
+
     .certificate-modal {
         padding: 12px;
     }
@@ -820,19 +1012,14 @@
         min-height: 0;
     }
 
-    .badge-content {
-        padding: 16px 15px;
-    }
-
-    .badge-title {
-        font-size: 16px;
-    }
-
-    .badge-issuer,
-    .badge-period {
-        font-size: 10px;
+    .polaroid-frame {
+        min-height: 405px;
     }
 }
+
+/* =========================
+   EXTRA SMALL MOBILE
+========================= */
 
 @media (max-width: 420px) {
     .sign-board {
@@ -858,6 +1045,8 @@
         font-size: 9px;
     }
 
+    /* OLD PDF MODAL RESPONSIVE */
+
     .modal-heading h3 {
         font-size: 17px;
     }
@@ -882,12 +1071,13 @@
 
 @media (prefers-reduced-motion: reduce) {
     .certification-card,
+    .polaroid-frame,
+    .badge-thumbnail,
     .filter-button,
     .view-pdf-button,
     .modal-close,
     .open-pdf-button {
         transition: none !important;
-        animation: none !important;
     }
 
     .certificate-modal,
