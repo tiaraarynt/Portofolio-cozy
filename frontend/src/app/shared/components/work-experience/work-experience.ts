@@ -1,4 +1,3 @@
-
 import {
   Component,
   OnInit,
@@ -10,8 +9,11 @@ import {
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
+
 import { WorkExperienceService } from './work-experience.service';
-import { WorkExperience } from './work-experience.model';
+import { WorkExperience, WorkExperienceUIContent } from './work-experience.model';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-work-experience',
@@ -24,43 +26,71 @@ export class WorkExperienceComponent
   implements OnInit, AfterViewInit, OnDestroy {
 
   private workExperienceService = inject(WorkExperienceService);
+  private languageService = inject(LanguageService);
   private cdr = inject(ChangeDetectorRef);
   private host = inject(ElementRef);
 
   private revealObserver?: IntersectionObserver;
+  private languageSubscription?: Subscription;
 
   experiences: WorkExperience[] = [];
+  uiContent: WorkExperienceUIContent | null = null;
+
   loading = true;
-  error = '';
+  error = false;
 
   selectedExperience: WorkExperience | null = null;
 
   ngOnInit(): void {
-    this.loadExperiences();
+    this.loadExperiences(this.getCurrentLang());
+
+    this.languageSubscription = this.languageService
+      .onLanguageChange()
+      .subscribe(() => {
+        this.loadExperiences(this.getCurrentLang());
+      });
   }
 
   ngAfterViewInit(): void {
     this.initScrollReveal();
   }
 
-  loadExperiences(): void {
-    this.workExperienceService.getWorkExperiences().subscribe({
-      next: (data) => {
-        this.experiences = data;
+  private getCurrentLang(): 'en' | 'id' {
+    return this.languageService.getCurrentLanguage() === 'id'
+      ? 'id'
+      : 'en';
+  }
 
-        if (data.length > 0) {
-          this.selectedExperience = data[0];
+  loadExperiences(lang: 'en' | 'id'): void {
+    const selectedId = this.selectedExperience?.id;
+
+    this.loading = true;
+    this.error = false;
+
+    this.workExperienceService.getWorkExperiences(lang).subscribe({
+      next: (response) => {
+        this.experiences = response.data;
+        this.uiContent = response.uiContent;
+
+        if (this.experiences.length > 0) {
+          this.selectedExperience =
+            this.experiences.find(item => item.id === selectedId)
+            ?? this.experiences[0];
+        } else {
+          this.selectedExperience = null;
         }
 
         this.loading = false;
+        this.error = false;
+
         this.cdr.detectChanges();
       },
 
       error: (err) => {
         console.error('API Error:', err);
 
-        this.error = 'Unable to load work experiences.';
         this.loading = false;
+        this.error = true;
 
         this.cdr.detectChanges();
       }
@@ -108,6 +138,7 @@ export class WorkExperienceComponent
   }
 
   ngOnDestroy(): void {
+    this.languageSubscription?.unsubscribe();
     this.revealObserver?.disconnect();
   }
 }

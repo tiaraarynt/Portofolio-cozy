@@ -1,3 +1,4 @@
+
 <nav class="fixed top-4 left-1/2 z-50 w-[calc(100%-32px)] max-w-6xl -translate-x-1/2
             flex items-center justify-between gap-4
             rounded-xl border-2 border-[#3E2723]
@@ -6,7 +7,6 @@
 
     <!-- LOGO -->
     <a href="#home" (click)="closeMenu()" class="flex shrink-0 items-center gap-2.5 no-underline">
-
         <span class="flex h-8 w-8 items-center justify-center rounded-lg
                 border-2 border-[#3E2723] bg-[#E8B949]
                 text-lg font-black text-[#3E2723]
@@ -21,23 +21,23 @@
 
     <!-- DESKTOP NAVIGATION -->
     <div class="hidden items-center gap-4 lg:flex">
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#work-experience" class="nav-link">Experience</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#education" class="nav-link">{{ 'NAV.EDUCATION' | translate }}</a>
+        <a href="#work-experience" class="nav-link">{{ 'NAV.EXPERIENCE' | translate }}</a>
+        <a href="#projects" class="nav-link">{{ 'NAV.PROJECTS' | translate }}</a>
+        <a href="#certifications" class="nav-link">{{ 'NAV.CERTIFICATIONS' | translate }}</a>
+        <a href="#skills" class="nav-link">{{ 'NAV.SKILLS' | translate }}</a>
+        <a href="#contact" class="nav-link">{{ 'NAV.CONTACT' | translate }}</a>
     </div>
 
     <!-- DESKTOP ACTIONS -->
     <div class="hidden shrink-0 items-center gap-2 lg:flex">
-
-        <button type="button" (click)="toggleLanguage()" class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
+        <button type="button" (click)="toggleLanguage()"
+            class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
                 hover:bg-[#F4E5BD]">
 
-            <span [class.text-[#E87A5D]]="language() === 'EN'">EN</span>
+            <span [class.text-[#E87A5D]]="languageService.getCurrentLanguage() === 'en'">EN</span>
             <span class="mx-1 text-[#B9A78C]">|</span>
-            <span [class.text-[#E87A5D]]="language() === 'ID'">ID</span>
+            <span [class.text-[#E87A5D]]="languageService.getCurrentLanguage() === 'id'">ID</span>
         </button>
 
         <a href="#contact" class="rounded-lg border-2 border-[#3E2723] bg-[#F4C44E]
@@ -45,24 +45,24 @@
             no-underline shadow-[2px_2px_0px_#3E2723]
             transition-all hover:translate-x-[2px]
             hover:translate-y-[2px] hover:shadow-none">
-            Get in Touch →
+            {{ 'NAV.GET_IN_TOUCH' | translate }} →
         </a>
     </div>
 
     <!-- MOBILE & TABLET ACTIONS -->
     <div class="flex shrink-0 items-center gap-2 lg:hidden">
-
-        <!-- LANGUAGE -->
-        <button type="button" (click)="toggleLanguage()" class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
+        <button type="button" (click)="toggleLanguage()"
+            class="rounded-lg px-2 py-2 text-xs font-extrabold text-[#3E2723]
                 hover:bg-[#F4E5BD]">
 
-            <span [class.text-[#E87A5D]]="language() === 'EN'">EN</span>
+            <span [class.text-[#E87A5D]]="languageService.getCurrentLanguage() === 'en'">EN</span>
             <span class="mx-1 text-[#B9A78C]">|</span>
-            <span [class.text-[#E87A5D]]="language() === 'ID'">ID</span>
+            <span [class.text-[#E87A5D]]="languageService.getCurrentLanguage() === 'id'">ID</span>
         </button>
 
         <!-- HAMBURGER BUTTON -->
-        <button type="button" class="hamburger-button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()"
+        <button type="button" class="hamburger-button"
+            (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()"
             aria-label="Toggle navigation menu">
 
             <span [class.line-one-active]="menuOpen()"></span>
@@ -74,38 +74,35 @@
     <!-- MOBILE DROPDOWN MENU -->
     @if (menuOpen()) {
     <div class="mobile-menu lg:hidden">
-
         <a href="#education" class="mobile-nav-link" (click)="closeMenu()">
-            Education
+            {{ 'NAV.EDUCATION' | translate }}
         </a>
 
         <a href="#work-experience" class="mobile-nav-link" (click)="closeMenu()">
-            Experience
+            {{ 'NAV.EXPERIENCE' | translate }}
         </a>
 
         <a href="#projects" class="mobile-nav-link" (click)="closeMenu()">
-            Projects
+            {{ 'NAV.PROJECTS' | translate }}
         </a>
 
         <a href="#certifications" class="mobile-nav-link" (click)="closeMenu()">
-            Certifications
+            {{ 'NAV.CERTIFICATIONS' | translate }}
         </a>
 
         <a href="#skills" class="mobile-nav-link" (click)="closeMenu()">
-            Skills
+            {{ 'NAV.SKILLS' | translate }}
         </a>
 
         <a href="#contact" class="mobile-nav-link" (click)="closeMenu()">
-            Contact
+            {{ 'NAV.CONTACT' | translate }}
         </a>
 
         <div class="mobile-menu-divider"></div>
 
         <a href="#contact" (click)="closeMenu()" class="mobile-contact-button">
-            Get in Touch →
+            {{ 'NAV.GET_IN_TOUCH' | translate }} →
         </a>
-
     </div>
     }
-
 </nav>

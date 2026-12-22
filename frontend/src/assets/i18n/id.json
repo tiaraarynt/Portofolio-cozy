@@ -1,0 +1,11 @@
+{
+    "NAV": {
+        "EDUCATION": "Pendidikan",
+        "EXPERIENCE": "Pengalaman",
+        "PROJECTS": "Proyek",
+        "CERTIFICATIONS": "Sertifikasi",
+        "SKILLS": "Keahlian",
+        "CONTACT": "Kontak",
+        "GET_IN_TOUCH": "Hubungi Saya"
+    }
+}

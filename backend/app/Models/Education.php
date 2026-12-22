@@ -17,11 +17,15 @@ class Education extends Model
         'gpa',
         'scopes',
         'technologies',
+        'ui_content',
+        'coursework',
     ];
 
     protected $casts = [
-        'gpa' => 'float',
         'scopes' => 'array',
         'technologies' => 'array',
+        'ui_content' => 'array',
+        'coursework' => 'array',
+        'gpa' => 'float',
     ];
 }

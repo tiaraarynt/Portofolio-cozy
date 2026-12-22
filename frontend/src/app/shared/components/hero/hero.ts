@@ -4,22 +4,105 @@ import {
   Component,
   ElementRef,
   OnDestroy,
-  ViewChild
+  OnInit,
+  ViewChild,
+  inject,
+  ChangeDetectorRef
 } from '@angular/core';
 
 import { gsap } from 'gsap';
+import { TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+
+import { HeroService, HeroContent } from './hero.service';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })
-export class Hero implements AfterViewInit, OnDestroy {
+export class Hero implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('heroSection') heroSection!: ElementRef<HTMLElement>;
+
+  private heroService = inject(HeroService);
+  private languageService = inject(LanguageService);
+  private translate = inject(TranslateService);
+  private cdr = inject(ChangeDetectorRef);
+
+  private languageSubscription?: Subscription;
+  private contentSubscription?: Subscription;
+
+  private lastRequestedLang?: string;
+
+  heroContent: HeroContent | null = null;
 
   private ctx?: gsap.Context;
   private moveHandler?: (event: MouseEvent) => void;
+
+  ngOnInit(): void {
+    // Listen for language changes from Navbar
+    this.languageSubscription = this.translate.onLangChange.subscribe(
+      (event) => {
+        this.loadHeroContent(event.lang);
+      }
+    );
+
+    // Load initial language
+    this.loadHeroContent(this.languageService.getCurrentLanguage());
+  }
+
+  private loadHeroContent(lang: string): void {
+    const selectedLang = lang === 'id' ? 'id' : 'en';
+
+    // Prevent duplicate requests for the same language
+    if (this.lastRequestedLang === selectedLang) {
+      return;
+    }
+
+    this.lastRequestedLang = selectedLang;
+
+    this.contentSubscription?.unsubscribe();
+
+    this.contentSubscription = this.heroService
+      .getHeroContent(selectedLang)
+      .subscribe({
+        next: (response) => {
+          console.log('Hero API Response:', response);
+
+          this.heroContent = response.data;
+
+          // Update Angular view
+          this.cdr.detectChanges();
+
+          // Ensure text elements are visible
+          const section = this.heroSection?.nativeElement;
+
+          if (section) {
+            const textElements = [
+              section.querySelector('.hero-badge'),
+              section.querySelector('.hero-description'),
+              section.querySelector('.hero-button')
+            ];
+
+            gsap.killTweensOf(textElements);
+
+            gsap.set(textElements, {
+              opacity: 1,
+              y: 0
+            });
+          }
+        },
+        error: (error) => {
+          console.error('Hero API Error:', error);
+
+          // Allow retry if request fails
+          this.lastRequestedLang = undefined;
+        }
+      });
+  }
 
   ngAfterViewInit(): void {
     const section = this.heroSection.nativeElement;
@@ -34,15 +117,13 @@ export class Hero implements AfterViewInit, OnDestroy {
         ease: 'power3.out',
       });
 
-      // 2. Heading: Hello, I'm static + Tiara typewriter looping
+      // 2. Heading: translated greeting + Tiara typewriter
       const heading = section.querySelector('.hero-heading');
 
       if (heading) {
-        const sans = heading.querySelector('.font-body');
         const serif = heading.querySelector('.hero-name');
 
-        if (sans && serif) {
-          sans.textContent = "Hello, I'm";
+        if (serif) {
           serif.textContent = '';
 
           const typing = { value: 0 };
@@ -136,6 +217,9 @@ export class Hero implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.languageSubscription?.unsubscribe();
+    this.contentSubscription?.unsubscribe();
+
     if (this.moveHandler && this.heroSection) {
       this.heroSection.nativeElement.removeEventListener(
         'mousemove',

@@ -11,7 +11,15 @@ import {
 } from '@angular/core';
 
 import { CommonModule, DecimalPipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Subscription } from 'rxjs';
+
+import { LanguageService } from '../../../core/services/language.service';
+
+import {
+  EducationService,
+  EducationContent
+} from './education.service';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,7 +29,7 @@ gsap.registerPlugin(ScrollTrigger);
 @Component({
   selector: 'app-education',
   standalone: true,
-  imports: [CommonModule, DecimalPipe],
+  imports: [CommonModule, DecimalPipe, TranslatePipe],
   templateUrl: './education.html',
   styleUrl: './education.css',
 })
@@ -41,10 +49,25 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
   toolsPopup?: ElementRef<HTMLElement>;
 
   // =========================================
+  // CONSTRUCTOR
+  // =========================================
+
+  constructor(
+    private educationService: EducationService,
+    private translate: TranslateService,
+    private cdr: ChangeDetectorRef,
+    public languageService: LanguageService
+  ) {}
+
+  private languageSubscription?: Subscription;
+  private contentSubscription?: Subscription;
+  private lastRequestedLang?: string;
+
+  // =========================================
   // EDUCATION DATA
   // =========================================
 
-  education: any = null;
+  education: EducationContent | null = null;
 
   loading = true;
   error = '';
@@ -70,34 +93,13 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
     'Black Box QA'
   ];
 
-  webTools: string[] = [
-    'HTML5',
-    'CSS3',
-    'Bootstrap',
-    'Python',
-    'VS Code',
-    'Antigravity',
-    'GitHub'
-  ];
+  webTools: string[] = [];
 
-  databaseTools: string[] = [
-    'MySQL',
-    'PostgreSQL',
-    'MongoDB'
-  ];
+  databaseTools: string[] = [];
 
-  designTools: string[] = [
-    'Figma',
-    'Draw.io',
-    'Canva',
-    'Unity'
-  ];
+  designTools: string[] = [];
 
-  productivityTools: string[] = [
-    'Jira',
-    'Excel',
-    'Google Sheets'
-  ];
+  productivityTools: string[] = [];
 
   // =========================================
   // POPUP DIRECTION
@@ -195,45 +197,74 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
   }
 
   // =========================================
-  // CONSTRUCTOR
-  // =========================================
-
-  constructor(
-    private http: HttpClient,
-    private cdr: ChangeDetectorRef
-  ) {}
-
-  // =========================================
   // LOAD EDUCATION API
   // =========================================
 
   ngOnInit(): void {
 
-    this.http.get<any>(
-      'http://127.0.0.1:8000/api/education'
-    ).subscribe({
+    this.languageSubscription =
+      this.translate.onLangChange.subscribe((event) => {
+        this.loadEducation(event.lang);
+      });
 
-      next: (response) => {
+    this.loadEducation(
+      this.languageService.getCurrentLanguage()
+    );
 
-        this.education = response;
-        this.loading = false;
+  }
 
-        this.cdr.detectChanges();
+  private loadEducation(lang: string): void {
 
-        this.initializeWhenReady();
-      },
+    const selectedLang = lang === 'id' ? 'id' : 'en';
 
-      error: (err) => {
+    // Prevent duplicate requests
+    if (this.lastRequestedLang === selectedLang) {
+      return;
+    }
 
-        console.error('EDUCATION API ERROR:', err);
+    this.lastRequestedLang = selectedLang;
 
-        this.error = 'Failed to load education data.';
-        this.loading = false;
+    this.contentSubscription?.unsubscribe();
 
-        this.cdr.detectChanges();
-      }
+    this.loading = true;
+    this.error = '';
 
-    });
+    this.contentSubscription = this.educationService
+      .getEducationContent(selectedLang)
+      .subscribe({
+
+        next: (response) => {
+
+          this.education = response.data;
+
+          // Load coursework tools from PostgreSQL
+          this.webTools = response.data.coursework?.web ?? [];
+          this.databaseTools = response.data.coursework?.database ?? [];
+          this.designTools = response.data.coursework?.design ?? [];
+          this.productivityTools = response.data.coursework?.productivity ?? [];
+
+          this.loading = false;
+
+          this.cdr.detectChanges();
+
+          this.initializeWhenReady();
+
+        },
+
+        error: (err) => {
+
+          console.error('EDUCATION API ERROR:', err);
+
+          this.error = 'EDUCATION.ERROR';
+          this.loading = false;
+
+          this.lastRequestedLang = undefined;
+
+          this.cdr.detectChanges();
+
+        }
+
+      });
 
   }
 
@@ -266,6 +297,10 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
 
   }
 
+  // =========================================
+  // GSAP ANIMATIONS
+  // =========================================
+
   private setupAnimations(): void {
 
     const section =
@@ -282,10 +317,16 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
         section.querySelector('.scope-paper');
 
       const scopeItems =
-        section.querySelectorAll('.scope-item');
+        gsap.utils.toArray<HTMLElement>(
+          '.scope-item',
+          section
+        );
 
       const tags =
-        section.querySelectorAll('.technology-tag');
+        gsap.utils.toArray<HTMLElement>(
+          '.technology-tag',
+          section
+        );
 
       if (!leftCard || !rightCard) {
         return;
@@ -301,15 +342,19 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
         y: 25
       });
 
-      gsap.set(scopeItems, {
-        opacity: 0,
-        y: 12
-      });
+      if (scopeItems.length > 0) {
+        gsap.set(scopeItems, {
+          opacity: 0,
+          y: 12
+        });
+      }
 
-      gsap.set(tags, {
-        opacity: 0,
-        y: 8
-      });
+      if (tags.length > 0) {
+        gsap.set(tags, {
+          opacity: 0,
+          y: 8
+        });
+      }
 
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -331,21 +376,27 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
           y: 0,
           duration: 0.8,
           ease: 'power3.out'
-        }, '-=0.4')
-        .to(scopeItems, {
+        }, '-=0.4');
+
+      if (scopeItems.length > 0) {
+        timeline.to(scopeItems, {
           opacity: 1,
           y: 0,
           duration: 0.5,
           stagger: 0.12,
           ease: 'power2.out'
-        }, '-=0.25')
-        .to(tags, {
+        }, '-=0.25');
+      }
+
+      if (tags.length > 0) {
+        timeline.to(tags, {
           opacity: 1,
           y: 0,
           duration: 0.4,
           stagger: 0.08,
           ease: 'power2.out'
         }, '-=0.2');
+      }
 
     }, section);
 
@@ -372,6 +423,9 @@ export class Education implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
 
     this.showAllTools = false;
+
+    this.languageSubscription?.unsubscribe();
+    this.contentSubscription?.unsubscribe();
 
     this.animationContext?.revert();
 

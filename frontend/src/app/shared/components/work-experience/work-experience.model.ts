@@ -10,7 +10,20 @@ export interface WorkExperience {
     sortOrder: number;
 }
 
-export interface WorkExperienceResponse {
-    data: WorkExperience[];
+export interface WorkExperienceUIContent {
+    selectExperience: string;
+    headingLabel: string;
+    headingTitle: string;
+    subtitle: string;
+    loading: string;
+    error: string;
+    recordLabel: string;
+    contributionsTitle: string;
+    toolsTitle: string;
+    footer: string;
 }
 
+export interface WorkExperienceResponse {
+    data: WorkExperience[];
+    uiContent: WorkExperienceUIContent;
+}

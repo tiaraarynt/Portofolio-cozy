@@ -1,0 +1,11 @@
+{
+    "NAV": {
+        "EDUCATION": "Education",
+        "EXPERIENCE": "Experience",
+        "PROJECTS": "Projects",
+        "CERTIFICATIONS": "Certifications",
+        "SKILLS": "Skills",
+        "CONTACT": "Contact",
+        "GET_IN_TOUCH": "Get in Touch"
+    }
+}

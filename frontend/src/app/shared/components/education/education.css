@@ -248,6 +248,10 @@
     text-underline-offset: 5px;
 }
 
+.degree-info h4 span.highlight-indonesia {
+    display: inline;
+}
+
 /* GPA */
 
 .gpa-sticker {

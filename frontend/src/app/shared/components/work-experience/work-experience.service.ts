@@ -1,10 +1,8 @@
-
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 import {
-    WorkExperience,
     WorkExperienceResponse
 } from './work-experience.model';
 
@@ -16,11 +14,9 @@ export class WorkExperienceService {
 
     private apiUrl = 'http://127.0.0.1:8000/api/work-experiences';
 
-    getWorkExperiences(): Observable<WorkExperience[]> {
-        return this.http
-            .get<WorkExperienceResponse>(this.apiUrl)
-            .pipe(
-                map(response => response.data)
-            );
+    getWorkExperiences(lang: 'en' | 'id'): Observable<WorkExperienceResponse> {
+        const params = new HttpParams().set('lang', lang);
+
+        return this.http.get<WorkExperienceResponse>(this.apiUrl, { params });
     }
 }

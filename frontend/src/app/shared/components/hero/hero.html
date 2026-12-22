@@ -1,3 +1,4 @@
+
 <section #heroSection id="home" class="relative mx-auto grid min-h-[620px] max-w-6xl
         grid-cols-1 items-center gap-8 overflow-hidden
         px-6 py-10 pt-28 md:px-10
@@ -12,13 +13,13 @@
                 px-3 py-1.5 text-[10px] font-extrabold
                 text-[#3E2723] shadow-[2px_2px_0px_#3E2723]">
             <span class="h-2 w-2 rounded-full bg-[#77A96B]"></span>
-            Fresh Graduate · Full-Stack Developer · UI/UX Designer · Manual Testing
+            {{ heroContent?.badge }}
         </div>
 
         <!-- HEADING -->
         <h1
             class="hero-heading mb-5 whitespace-nowrap text-5xl font-black leading-[1.1] tracking-tight text-[#3E2723] lg:text-[56px]">
-            <span class="font-body">Hello, I'm</span>
+            <span class="font-body">{{ heroContent?.greeting }}</span>
             <span class="hero-name font-heading italic"> Tiara.</span>
         </h1>
 
@@ -28,11 +29,7 @@
                 shadow-[3px_3px_0px_#3E2723]">
             <p class="text-[14px] font-medium leading-[1.8]
                 text-[#3E2723]">
-                Software Engineering graduate from IPB University specializing in
-                Full-Stack Web Development, UI/UX Design, and Manual Software Testing.
-                Experienced in developing responsive web applications, analyzing
-                system requirements, designing user-friendly interfaces, and
-                conducting functional and usability testing to ensure software quality.
+                {{ heroContent?.description }}
             </p>
         </div>
 
@@ -44,7 +41,7 @@
                 no-underline shadow-[3px_3px_0px_#3E2723]
                 transition-all hover:translate-x-1
                 hover:translate-y-1 hover:shadow-none">
-                Get in Touch →
+                {{ heroContent?.cta }} →
             </a>
         </div>
     </div>
@@ -74,7 +71,7 @@
 
         <!-- SPEECH BUBBLE -->
         <div class="speech-bubble">
-            Hi, let's build something cool!
+            {{ heroContent?.speech }}
         </div>
 
         <!-- DECORATIVE STICKERS -->

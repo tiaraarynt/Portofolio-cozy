@@ -1,163 +1,165 @@
+
 <section #organizationSection class="organization-section" id="organization">
 
     <div #pegboardArea class="organization-container">
 
-        <!-- HEADER -->
-        <header class="organization-header">
+        @if (loading) {
+            <p>Loading organization experience...</p>
+        }
 
-            <div class="organization-heading-cluster">
-                <div class="heading-label">ORGANIZATIONAL</div>
+        @else if (error) {
+            <p>Failed to load organization experience.</p>
+        }
 
-                <div class="heading-experience">
-                    <span class="experience-title">Experience</span>
-                    <!-- <span class="experience-subtitle">+ VOLUNTEER +</span> -->
-                </div>
-            </div>
+        @else if (organization) {
 
+            <!-- HEADER -->
+            <header class="organization-header">
 
-            <div class="header-description mt-4 md:mt-0">
-                <span class="header-pin"></span>
-                <p>Active involvement in campus events &amp; teamwork</p>
-            </div>
-
-        </header>
-
-        <!-- TWO COLUMN CONTENT -->
-        <div class="organization-grid">
-
-            <!-- LEFT: TEAM POLAROID -->
-            <div class="polaroid-column">
-
-                <div class="polaroid-stage">
-
-                    <div #dragHint class="drag-hint">
-                        <span class="drag-hint-pill">
-                            Drag me! ✋
-                        </span>
-
-                        <svg class="drag-arrow" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 5 C 18 8, 26 16, 28 30" />
-                            <path d="M21 25 L28 31 L34 24" />
-                        </svg>
+                <div class="organization-heading-cluster">
+                    <div class="heading-label">
+                        {{ organization.uiContent.headingLabel }}
                     </div>
 
-                    <div #polaroid class="polaroid">
+                    <div class="heading-experience">
+                        <span class="experience-title">
+                            {{ organization.uiContent.headingTitle }}
+                        </span>
+                        <!-- <span class="experience-subtitle">+ VOLUNTEER +</span> -->
+                    </div>
+                </div>
 
-                        <span class="polaroid-tape"></span>
+                <div class="header-description mt-4 md:mt-0">
+                    <span class="header-pin"></span>
+                    <p>{{ organization.uiContent.headerDescription }}</p>
+                </div>
 
-                        <div class="polaroid-photo">
-                            <img src="/assets/images/omvi-team.jpg" alt="OMVI 2023 Committee - VCD Team"
-                                draggable="false" />
+            </header>
+
+            <!-- TWO COLUMN CONTENT -->
+            <div class="organization-grid">
+
+                <!-- LEFT: TEAM POLAROID -->
+                <div class="polaroid-column">
+
+                    <div class="polaroid-stage">
+
+                        <div #dragHint class="drag-hint">
+                            <span class="drag-hint-pill">
+                                {{ organization.uiContent.dragHint }} ✋
+                            </span>
+
+                            <svg class="drag-arrow" viewBox="0 0 40 40" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 5 C 18 8, 26 16, 28 30" />
+                                <path d="M21 25 L28 31 L34 24" />
+                            </svg>
                         </div>
 
-                        <p class="polaroid-caption">
-                            OMVI 2023 • VCD Team ♡
-                        </p>
+                        <div #polaroid class="polaroid">
+
+                            <span class="polaroid-tape"></span>
+
+                            <div class="polaroid-photo">
+                                <img src="/assets/images/omvi-team.jpg"
+                                    alt="OMVI 2023 Committee - VCD Team"
+                                    draggable="false" />
+                            </div>
+
+                            <p class="polaroid-caption">
+                                {{ organization.eventName }} • {{ organization.teamName }} ♡
+                            </p>
+
+                        </div>
 
                     </div>
 
+                    <p class="polaroid-instruction">
+                        {{ organization.uiContent.polaroidInstruction }}
+                    </p>
+
                 </div>
 
-                <p class="polaroid-instruction">
-                    ★ A little memory from campus life ★
-                </p>
+                <!-- RIGHT: EXPERIENCE MEMO -->
+                <article #memoCard class="organization-memo">
+
+                    <span class="memo-tape"></span>
+                    <span class="paperclip">⌇</span>
+
+                    <!-- BADGES -->
+                    <div class="memo-badges">
+                        <span class="memo-badge badge-date">
+                            {{ organization.period }}
+                        </span>
+
+                        <span class="memo-badge badge-committee">
+                            {{ organization.uiContent.badgeCommittee }}
+                        </span>
+
+                        <span class="memo-badge badge-event">
+                            {{ organization.uiContent.badgeEvent }}
+                        </span>
+                    </div>
+
+                    <!-- TITLE -->
+                    <div class="memo-title">
+                        <h2>{{ organization.jobTitle }}</h2>
+                        <p>
+                            ☆ {{ organization.eventName }} • {{ organization.organization }}
+                        </p>
+                    </div>
+
+                    <div class="memo-divider"></div>
+
+                    <!-- CONTRIBUTIONS -->
+                    <div class="contribution-section">
+
+                        <h3>{{ organization.uiContent.contributionsTitle }}</h3>
+
+                        <ul class="contribution-list">
+
+                            @for (contribution of organization.contributions; track $index) {
+                                <li>
+                                    <span class="contribution-icon">✦</span>
+                                    <span>
+                                        {{ contribution }}
+                                    </span>
+                                </li>
+                            }
+
+                        </ul>
+                    </div>
+
+                    <div class="memo-divider"></div>
+
+                    <!-- DELIVERABLES -->
+                    <div class="deliverables-section">
+
+                        <h3>{{ organization.uiContent.deliverablesTitle }}</h3>
+
+                        <div class="deliverables-list">
+
+                            @for (deliverable of organization.deliverables; track $index) {
+                                <span
+                                    class="deliverable-tag"
+                                    [class.deliverable-yellow]="$index === 0"
+                                    [class.deliverable-pink]="$index === 1"
+                                    [class.deliverable-blue]="$index === 2"
+                                    [class.deliverable-green]="$index === 3">
+                                    {{ deliverable }}
+                                </span>
+                            }
+
+                        </div>
+                    </div>
+
+                    <span class="memo-corner-star">✳</span>
+
+                </article>
 
             </div>
 
-            <!-- RIGHT: EXPERIENCE MEMO -->
-            <article #memoCard class="organization-memo">
-
-                <span class="memo-tape"></span>
-                <span class="paperclip">⌇</span>
-
-                <!-- BADGES -->
-                <div class="memo-badges">
-                    <span class="memo-badge badge-date">
-                        Sep 2023 - Oct 2023
-                    </span>
-
-                    <span class="memo-badge badge-committee">
-                        Committee &amp; Events
-                    </span>
-
-                    <span class="memo-badge badge-event">
-                        Annual Campus Event
-                    </span>
-                </div>
-
-                <!-- TITLE -->
-                <div class="memo-title">
-                    <h2>Visual Communication Design (VCD) Staff</h2>
-                    <p>☆ OMVI 2023 • IPB University</p>
-                </div>
-
-                <div class="memo-divider"></div>
-
-                <!-- CONTRIBUTIONS -->
-                <div class="contribution-section">
-
-                    <h3>MY CONTRIBUTIONS</h3>
-
-                    <ul class="contribution-list">
-
-                        <li>
-                            <span class="contribution-icon">✦</span>
-                            <span>
-                                Designed promotional content for Instagram posts and stories.
-                            </span>
-                        </li>
-
-                        <li>
-                            <span class="contribution-icon">✦</span>
-                            <span>
-                                Designed event merchandise, including jerseys, lanyards, and staff ID cards.
-                            </span>
-                        </li>
-
-                        <li>
-                            <span class="contribution-icon">✦</span>
-                            <span>
-                                Designed and installed stage decorations for the event.
-                            </span>
-                        </li>
-
-                    </ul>
-                </div>
-
-                <div class="memo-divider"></div>
-
-                <!-- DELIVERABLES -->
-                <div class="deliverables-section">
-
-                    <h3>DELIVERABLES</h3>
-
-                    <div class="deliverables-list">
-
-                        <span class="deliverable-tag deliverable-yellow">
-                            Canva
-                        </span>
-
-                        <span class="deliverable-tag deliverable-pink">
-                            Merchandise Design
-                        </span>
-
-                        <span class="deliverable-tag deliverable-blue">
-                            Stage Decoration &amp; Setup
-                        </span>
-
-                        <span class="deliverable-tag deliverable-green">
-                            Team Collaboration
-                        </span>
-
-                    </div>
-                </div>
-
-                <span class="memo-corner-star">✳</span>
-
-            </article>
-
-        </div>
+        }
 
     </div>
 
